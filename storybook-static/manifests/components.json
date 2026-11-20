@@ -1,0 +1,87 @@
+{
+  "v": 0,
+  "components": {
+    "components-heroheader": {
+      "id": "components-heroheader",
+      "name": "HeroHeader",
+      "path": "./src/components/HeroHeader/HeroHeader.stories.jsx",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "HeroHeader",
+        "definedInFile": "/Users/a1621652/Documents/TCS.com/src/components/HeroHeader/HeroHeader.jsx",
+        "actualName": "HeroHeader",
+        "exportName": "default",
+        "props": {
+          "logoHref": {
+            "defaultValue": {
+              "value": "'#top'",
+              "computed": false
+            },
+            "required": false
+          },
+          "logoImage": {
+            "defaultValue": {
+              "value": "'/assets/tcs-logo.svg'",
+              "computed": false
+            },
+            "required": false
+          },
+          "logoAlt": {
+            "defaultValue": {
+              "value": "'TCS'",
+              "computed": false
+            },
+            "required": false
+          },
+          "backgroundImage": {
+            "defaultValue": {
+              "value": "'/assets/hero-header.png'",
+              "computed": false
+            },
+            "required": false
+          },
+          "backgroundAlt": {
+            "defaultValue": {
+              "value": "''",
+              "computed": false
+            },
+            "required": false
+          },
+          "emblemImage": {
+            "defaultValue": {
+              "value": "'/assets/hero-emblem.svg'",
+              "computed": false
+            },
+            "required": false
+          },
+          "ctaHref": {
+            "defaultValue": {
+              "value": "'#'",
+              "computed": false
+            },
+            "required": false
+          }
+        }
+      },
+      "stories": [
+        {
+          "id": "components-heroheader--tcs-homepage",
+          "name": "TCS Homepage",
+          "snippet": "const TCSHomepage = () => <HeroHeader\n    id=\"tcs-home\"\n    logoHref=\"#tcs-home\"\n    eyebrow=\"Infrastructure to Intelligence\"\n    title=\"We help brands turn AI ambition into competitive advantage\"\n    backgroundImage=\"/assets/hero-header.png\"\n    emblemImage=\"/assets/hero-emblem.svg\"\n    ctaLabel=\"Transform your business\"\n    ctaHref=\"#transformation\" />;"
+        },
+        {
+          "id": "components-heroheader--cloud-modernisation",
+          "name": "Cloud Modernisation",
+          "snippet": "const CloudModernisation = () => <HeroHeader\n    id=\"cloud-modernisation\"\n    logoHref=\"#cloud-modernisation\"\n    eyebrow=\"Cloud modernisation\"\n    title=\"Modernise the cloud. Power what’s next.\"\n    description=\"Build a resilient foundation for faster, more intelligent business.\"\n    backgroundImage=\"/assets/theme-asset-02.png\"\n    emblemImage={null}\n    ctaLabel=\"Explore cloud services\"\n    ctaHref=\"#services\" />;"
+        }
+      ],
+      "import": "import { HeroHeader } from 'tcs-homepage';"
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 70
+  }
+}

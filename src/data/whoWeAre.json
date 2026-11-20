@@ -1,0 +1,161 @@
+{
+  "hero": {
+    "title": "Built on trust\nDriven by possibility",
+    "backgroundImage": "/assets/who-we-are/hero-photo.png",
+    "actions": [
+      { "label": "Explore what we do", "href": "/#transformation", "variant": "outline" },
+      { "label": "Discover our story", "href": "#our-story", "variant": "tertiary" }
+    ]
+  },
+  "intro": {
+    "lead": "Rooted in the TATA heritage, we are united by our people, guided by our values and committed to creating lasting value",
+    "ending": "for our clients, communities and the world we share."
+  },
+  "statistics": [
+    { "stat": "584k", "label": "Diversity", "description": "Expertise and perspectives working together across the world" },
+    { "stat": "149", "label": "Nationalities", "description": "Expertise and perspectives working together across the world" },
+    { "stat": "155", "label": "Years of progress", "description": "A heritage and long history adapting to each new era of change" },
+    { "stat": "66m", "label": "Learning hours", "description": "Upskilling our people and building the skills our people need for what comes next" }
+  ],
+  "timeline": [
+    {
+      "year": "1968",
+      "title": "An idea takes shape",
+      "description": "Mr. Fakir Chand Kohli, fondly known as the Father of Indian IT, brings together a young team of enthusiastic US-returned IT professionals to create demand for downstream computer services.",
+      "image": "/assets/who-we-are/timeline-1968.png"
+    },
+    {
+      "year": "1971",
+      "title": "Beyond borders",
+      "description": "TCS wins its first external contract as power companies are established in Iran. The team builds inventory and stock-control systems for the new stations.",
+      "image": "/assets/who-we-are/timeline-1981.png"
+    },
+    {
+      "year": "1973",
+      "title": "The internet era",
+      "description": "When TCS wins a hospital accounting project written in Burroughs Medium Systems COBOL, the team builds an in-house tool to convert it for Burroughs Small Systems COBOL and ships it to the US, our first offshore delivery project.",
+      "image": "/assets/who-we-are/timeline-1995.png"
+    },
+    {
+      "year": "2004",
+      "title": "Built to endure",
+      "description": "A defining new chapter brings greater scale, deeper accountability, and a renewed commitment to long-term value.",
+      "image": "/assets/who-we-are/timeline-2004.png"
+    },
+    {
+      "year": "2012",
+      "title": "One team, many minds",
+      "description": "Our community grows across disciplines and continents, united by curiosity and the craft of solving hard problems.",
+      "image": "/assets/who-we-are/timeline-2012.png"
+    },
+    {
+      "year": "2018",
+      "title": "Transformation at scale",
+      "description": "Cloud, data, and design converge to reshape how enterprises work and how their customers experience them.",
+      "image": "/assets/who-we-are/timeline-2018.png"
+    },
+    {
+      "year": "2023",
+      "title": "Possibility, accelerated",
+      "description": "Responsible AI creates a new canvas for invention, augmenting human expertise and opening paths not yet imagined.",
+      "image": "/assets/who-we-are/timeline-2023.png"
+    },
+    {
+      "year": "Today",
+      "title": "Building what comes next",
+      "description": "Our history is still being written. We move forward with the same spirit: optimistic, open, and always in motion.",
+      "image": "/assets/who-we-are/timeline-today.png"
+    }
+  ],
+  "people": {
+    "title": "Progress starts with people",
+    "description": "Different perspectives make better possibilities. We bring together curious minds, deep expertise and a culture of continuous learning.",
+    "actions": [
+      { "label": "Meet our people", "href": "#people" },
+      { "label": "Explore careers", "href": "/#careers" }
+    ],
+    "photos": [
+      "/assets/who-we-are/people-01.png",
+      "/assets/who-we-are/people-02.png",
+      "/assets/who-we-are/people-03.png",
+      "/assets/who-we-are/people-04.png",
+      "/assets/who-we-are/people-05.png",
+      "/assets/who-we-are/people-04.png",
+      "/assets/who-we-are/people-02.png",
+      "/assets/who-we-are/people-08.png",
+      "/assets/who-we-are/people-09.png"
+    ]
+  },
+  "testimonial": {
+    "eyebrow": "Partnering with banks to shape the future of finance",
+    "quote": "TCS has been our strategic partner for over two decades. They are a very important part of our fabric. And we really respect and value the partnership.",
+    "attribution": "Suresh Vishwanathan · CEO, Nationwide"
+  },
+  "learning": [
+    {
+      "title": "Ready for what comes next",
+      "eyebrow": "Learning",
+      "description": "Helping our people develop new skills and work confidently alongside AI.",
+      "action": "Find out more",
+      "actionHref": "#learning"
+    },
+    {
+      "title": "A place to belong",
+      "eyebrow": "Diversity",
+      "description": "Creating space for different backgrounds, experiences and ambitions.",
+      "action": "Find out more",
+      "actionHref": "#learning"
+    },
+    {
+      "title": "Ideas grow through connection",
+      "eyebrow": "Curiosity",
+      "description": "Connecting our people with research teams and a wider innovation ecosystem.",
+      "actions": [
+        { "label": "Our research", "href": "#learning" },
+        { "label": "Our partners", "href": "#learning" }
+      ]
+    }
+  ],
+  "quote": {
+    "image": "/assets/who-we-are/quote-image.png",
+    "quote": "The selection of TCS as one of our GenAI partners was a strategic decision driven by their commitment to innovation. TCS demonstrated a strong willingness to drive progress and align with our vision for GenAI at scale.",
+    "name": "Aarthi Subramanian",
+    "role": "COO, TCS"
+  },
+  "valuesIntro": {
+    "lead": "At TCS, our values guide our decisions, shape our culture, and inspire us to achieve our shared vision",
+    "ending": "The TCS Values are integral to the TCS Way."
+  },
+  "values": [
+    {
+      "title": "Leading change",
+      "description": "Embrace innovation and adapt rapidly to changes in technology and business, leading our organization and our customers to outperform and achieve sustainable growth."
+    },
+    {
+      "title": "Integrity",
+      "description": "Be authentic, honest and transparent in all our interactions, building trust and credibility through our actions."
+    },
+    {
+      "title": "Respect for the individual",
+      "description": "Value the contribution of every team member. Foster collaboration, value diverse perspectives and ensure that everyone feels welcome as we strive and celebrate success together."
+    },
+    {
+      "title": "Excellence",
+      "description": "Be passionate in striving for the highest standards in everything we do, taking accountability for and exceeding the expectations of all our stakeholders."
+    }
+  ],
+  "stories": [
+    {
+      "eyebrow": "Formula E",
+      "title": "A shared drive\nfor progress",
+      "action": "Discover our Formula E story",
+      "image": "/assets/who-we-are/formula-e-hero.png"
+    },
+    {
+      "eyebrow": "Marathon",
+      "title": "Every journey\nbrings us together",
+      "action": "Discover our marathon story",
+      "image": "/assets/who-we-are/marathon-hero.png"
+    }
+  ]
+}

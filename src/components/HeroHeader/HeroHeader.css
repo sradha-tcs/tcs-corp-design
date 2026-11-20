@@ -1,0 +1,152 @@
+.hero-header {
+  --hero-brand-height: 124px;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--color-on-brand);
+  background: var(--palette-hero);
+}
+
+.hero-header::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--overlay-hero), var(--overlay-hero));
+  content: '';
+  pointer-events: none;
+}
+
+.hero-header__background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-header__brand-bar {
+  z-index: 2;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--hero-brand-height);
+  padding: 38px var(--page-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hero-header__brand-mark img {
+  width: 146px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.hero-header__secondary-logo {
+  width: 50px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.hero-header__content {
+  z-index: 1;
+  width: min(calc(100% - var(--page-gutter) * 2), 1000px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translateY(-82px);
+}
+
+.hero-header__emblem {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 30px;
+}
+
+.hero-header__eyebrow {
+  margin-bottom: 22px;
+  color: var(--pale-blue);
+}
+
+.hero-header h1 {
+  max-width: 990px;
+  margin: 0 0 36px;
+  font-family: var(--type-font-family);
+  font-size: var(--type-display-2);
+  line-height: var(--type-display-2-leading);
+  letter-spacing: var(--type-tracking-normal);
+  font-weight: var(--type-display-weight);
+}
+
+.hero-header__description {
+  max-width: 680px;
+  margin: -16px 0 30px;
+  font-size: var(--type-body-large);
+  line-height: var(--type-body-large-leading);
+  color: var(--color-on-brand-secondary);
+}
+
+.hero-header__word { display: inline-block; opacity: 0; filter: blur(var(--motion-footer-word-blur)); }
+.hero-header h1[data-hero-reveal][data-scroll-revealed='true'] .hero-header__word { animation: footer-word-reveal var(--motion-footer-word-duration) var(--motion-footer-easing) both; animation-delay: calc(var(--word-index) * var(--motion-footer-word-stagger)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-header h1[data-hero-reveal] .hero-header__word, .hero-header h1[data-hero-reveal][data-scroll-revealed='true'] .hero-header__word { animation: none; opacity: 1; transform: none; filter: none; }
+}
+
+@media (max-width: 640px) {
+  .hero-header { --hero-brand-height: 80px; }
+  .hero-header__secondary-logo { display: none; }
+  .hero-header__brand-bar {
+    padding: 17px var(--page-gutter);
+  }
+
+  .hero-header__brand-mark img {
+    width: 118px;
+    height: 30px;
+  }
+
+  .hero-header__content {
+    width: calc(100% - var(--page-gutter) * 2);
+    transform: translateY(-28px);
+  }
+
+  .hero-header__emblem {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 22px;
+  }
+
+  .hero-header__eyebrow {
+    margin-bottom: 16px;
+    font-size: var(--type-label);
+  }
+
+  .hero-header h1 {
+    margin-bottom: 26px;
+    font-size: var(--type-display-2);
+    line-height: var(--type-display-2-leading);
+  }
+}
+
+@media (max-height: 700px) {
+  .hero-header { padding-block: var(--hero-brand-height) 100px; }
+  .hero-header .hero-header__content { transform: none; }
+  .hero-header .hero-header__content h1 { font-size: var(--type-heading-1); line-height: var(--type-heading-1-leading); }
+}
+
+@media (max-height: 500px) {
+  .hero-header { --hero-brand-height: 80px; padding-bottom: 116px; }
+  .hero-header__brand-bar { padding-block: 17px; }
+  .hero-header .hero-header__content { gap: 0; }
+  .hero-header__emblem { width: 24px; height: 24px; margin-bottom: 4px; }
+  .hero-header__eyebrow { margin-bottom: 4px; }
+  .hero-header .hero-header__content h1 { margin: 0 0 8px; font-size: var(--type-heading-2); line-height: var(--type-heading-2-leading); }
+  .hero-header__description { margin: 0 0 12px; font-size: var(--type-body); line-height: var(--type-body-leading); }
+}

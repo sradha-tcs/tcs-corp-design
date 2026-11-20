@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "type": "blog",
+  "source": "https://www.tcs.com/tcs-insights",
+  "refreshedAt": "2026-11-12T15:50:15.575Z",
+  "discovery": {
+    "sitemap": "https://www.tcs.com/sitemap.xml",
+    "candidates": 693,
+    "inspected": 21,
+    "stoppedAtBoundary": true
+  },
+  "items": [
+    {
+      "id": "blog-insights-blogs-building-future-insurance-reliable-ai",
+      "type": "blog",
+      "category": "Blog",
+      "title": "Building the future of insurance with reliable AI",
+      "description": "Building a reliable AI governance foundation on risk management and transparency is key to drive innovation while maintaining trust, compliance, and value.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/82184823a13e566e9eee375b.webp",
+      "imageAlt": "",
+      "authors": [
+        "Subhasis Dutta"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/building-future-insurance-reliable-ai",
+      "publishedAt": "2026-11-04T00:00:00.000Z",
+      "modifiedAt": "2026-11-05T00:00:00.000Z",
+      "recencyDate": "2026-11-04T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/building-trust-manufacturing-ai-from-risk-to-reward-card.jpg"
+    },
+    {
+      "id": "blog-insights-blogs-agentic-ai-transforming-future-retail-stores",
+      "type": "blog",
+      "category": "Blog",
+      "title": "When the store starts deciding for itself",
+      "description": "From forecasting demand to keeping supply chains moving, agentic AI is going beyond mere predictions and is making decisions within human-defined boundaries.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/b5d6fe1ea6efc5e3b34e437b.webp",
+      "imageAlt": "",
+      "authors": [
+        "Deetipriya Dasgupta"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/agentic-ai-transforming-future-retail-stores",
+      "publishedAt": "2026-11-03T00:00:00.000Z",
+      "modifiedAt": "2026-11-04T00:00:00.000Z",
+      "recencyDate": "2026-11-03T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/ai-retail-card.jpg"
+    },
+    {
+      "id": "blog-insights-blogs-continuous-monitoring-insurance-risk-prevention",
+      "type": "blog",
+      "category": "Blog",
+      "title": "Continuous insurance powered by prediction and prevention",
+      "description": "With digital transformation and human+AI collaboration, insurance services are evolving from paying claims after losses occur to proactive risk prevention.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/819630019ee442e0b8253680.webp",
+      "imageAlt": "",
+      "authors": [
+        "Akhilesh Agarwal"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/continuous-monitoring-insurance-risk-prevention",
+      "publishedAt": "2026-11-03T00:00:00.000Z",
+      "modifiedAt": "2026-11-04T00:00:00.000Z",
+      "recencyDate": "2026-11-03T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/industries/capital-market/capital-market-card.jpg"
+    },
+    {
+      "id": "blog-insights-blogs-scaling-ai-adoption-how-accelerate-innovation-drive-value",
+      "type": "blog",
+      "category": "Blog",
+      "title": "Bridging the divide between AI ambition and impact",
+      "description": "Scale AI adoption to close the transformation gap and deliver measurable business value through the next-gen innovation at the Peter Drucker Forum. Explore how.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/315cdc3fe26155b3caf4b36c.webp",
+      "imageAlt": "",
+      "authors": [
+        "Sapthagiri Chapalapalli"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/scaling-ai-adoption-how-accelerate-innovation-drive-value",
+      "publishedAt": "2026-11-03T00:00:00.000Z",
+      "modifiedAt": "2026-11-04T00:00:00.000Z",
+      "recencyDate": "2026-11-03T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/scaling-ai-adoption-how-accelerate-innovation-drive-value-card.jpg"
+    },
+    {
+      "id": "blog-insights-blogs-scaling-trusted-ai-healthcare-from-ai-pilots-to-everyday-use",
+      "type": "blog",
+      "category": "Blog",
+      "title": "When an AI pilot meets the real world",
+      "description": "Scale AI in healthcare beyond AI pilots into trusted AI through continuous monitoring and discover strategies to achieve sustainable clinical adoption.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/e786a672d91138a9d0abb592.webp",
+      "imageAlt": "",
+      "authors": [
+        "Leonardo Tantari"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/scaling-trusted-ai-healthcare-from-ai-pilots-to-everyday-use",
+      "publishedAt": "2026-11-02T00:00:00.000Z",
+      "modifiedAt": "2026-11-10T00:00:00.000Z",
+      "recencyDate": "2026-11-02T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/ai-healthcare-card.jpeg"
+    },
+    {
+      "id": "blog-insights-blogs-reimagining-capital-raising-decisions-through-analytics-insight",
+      "type": "blog",
+      "category": "Blog",
+      "title": "Reimagining Capital Raising Decisions with Analytics and Insights",
+      "description": "AI and predictive analytics help financial services firms interpret market signals faster for better capital-raising decisions in an increasingly dynamic market.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/00364d0a8399833109a43cff.webp",
+      "imageAlt": "",
+      "authors": [
+        "Mangaleshwaran Vnpa"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/reimagining-capital-raising-decisions-through-analytics-insight",
+      "publishedAt": "2026-10-29T00:00:00.000Z",
+      "modifiedAt": "2026-10-30T00:00:00.000Z",
+      "recencyDate": "2026-10-29T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/services/cloud/tcs-and-aws-cloud/tcs-data-modernization-service-aws-card.jpg"
+    },
+    {
+      "id": "blog-insights-blogs-3-generative-ai-architectures-protect-pharma-know-how",
+      "type": "blog",
+      "category": "Blog",
+      "title": "Three GenAI choices to protect your pharma know-how",
+      "description": "Choose the right generative AI architecture in pharma by comparing LLM with RAG, SPM, and hybrid with routing to protect critical data sovereignty. Explore how.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/dc2f847964f089df26268932.webp",
+      "imageAlt": "",
+      "authors": [
+        "Udit Mathur"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/3-generative-ai-architectures-protect-pharma-know-how",
+      "publishedAt": "2026-10-27T00:00:00.000Z",
+      "modifiedAt": "2026-11-05T00:00:00.000Z",
+      "recencyDate": "2026-10-27T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/3-generative-ai-architectures-protect-pharma-know-how-card.jpeg"
+    },
+    {
+      "id": "blog-insights-blogs-from-foundation-models-to-engineering-intelligence",
+      "type": "blog",
+      "category": "Blog",
+      "title": "From foundation models to engineering intelligence",
+      "description": "Domain-native Engineering AI and models like NVIDIA Nemotron power workflow intelligence and human+AI collaboration for accelerated innovation and outcomes.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/79f62b809e338ac9e04f26c2.webp",
+      "imageAlt": "",
+      "authors": [
+        "Manoj C R",
+        "Rajat Soni"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/from-foundation-models-to-engineering-intelligence",
+      "publishedAt": "2026-10-27T00:00:00.000Z",
+      "modifiedAt": "2026-10-28T00:00:00.000Z",
+      "recencyDate": "2026-10-27T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/services/iot-and-digital-engineering/blog/from-foundation-models-to-engineering-intelligence-card.jpg"
+    },
+    {
+      "id": "blog-insights-blogs-how-ai-decisions-unlock-lasting-business-value-enterprises",
+      "type": "blog",
+      "category": "Blog",
+      "title": "AI decisions that shape business value",
+      "description": "Explore how AI decisions and organisational transformation empower leaders to unlock long-term AI value realization and a better customer experience.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/0849b7d82c5934db40203495.webp",
+      "imageAlt": "",
+      "authors": [
+        "Amanda Davis"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/how-ai-decisions-unlock-lasting-business-value-enterprises",
+      "publishedAt": "2026-10-27T00:00:00.000Z",
+      "modifiedAt": "2026-10-29T00:00:00.000Z",
+      "recencyDate": "2026-10-27T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/ai-card-travel.jpeg"
+    },
+    {
+      "id": "blog-insights-blogs-multimodal-ai-reliable-evidence-based-engineering-assurance",
+      "type": "blog",
+      "category": "Blog",
+      "title": "From telecom field evidence to engineering assurance",
+      "description": "TCS evaluated NVIDIA Nemotron 3.5 Super VL to automate telecom site audits, converting field evidence into reliable engineering assurance with human oversight",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/db8accaf34f10dacbe9fc286.webp",
+      "imageAlt": "",
+      "authors": [
+        "Ravi Devarasetti"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/multimodal-ai-reliable-evidence-based-engineering-assurance",
+      "publishedAt": "2026-10-27T00:00:00.000Z",
+      "modifiedAt": "2026-10-28T00:00:00.000Z",
+      "recencyDate": "2026-10-27T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/services/cyber-security/Articles/multimodal-ai-reliable-evidence-based-engineering-assurance-card.jpg"
+    }
+  ]
+}

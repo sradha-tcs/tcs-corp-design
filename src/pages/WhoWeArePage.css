@@ -1,0 +1,104 @@
+.who-we-are-page { overflow: clip; background: var(--color-surface); }
+.who-we-are__hero::after { background: var(--overlay-hero-brand); }
+.who-we-are__hero .hero-header__content { width: min(calc(100% - var(--page-gutter) * 2), 1000px); gap: 24px; transform: none; }
+.who-we-are__hero h1 { margin: 0; white-space: pre-line; }
+.who-we-are__hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+.who-we-are__stats { padding: var(--collection-section-block-padding) var(--page-gutter); background: var(--color-surface-secondary); }
+.who-we-are__section-inner { width: min(100%, var(--content-width)); margin: 0 auto; }
+.who-we-are__stats h2, .who-we-are__people-copy h2 { margin: 0; font: var(--type-heading-2-weight) var(--type-heading-2)/var(--type-heading-2-leading) var(--type-font-family); letter-spacing: var(--type-heading-2-tracking); }
+.who-we-are__stats h2 { margin-bottom: var(--section-header-content-gap); }
+.who-we-are__stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--collection-section-item-gap); }
+.who-we-are__stat-card { min-height: 330px; aspect-ratio: auto; padding: 24px; border-radius: 8px; color: var(--ink); background: var(--color-surface-tertiary); }
+.who-we-are__stat-card .stat-card__value { color: inherit; font-size: var(--type-display-3); line-height: var(--type-display-3-leading); letter-spacing: var(--type-display-3-tracking); white-space: normal; }
+.who-we-are__stat-card .stat-card__copy { gap: 12px; }
+.who-we-are__stat-card .stat-card__copy h3 { font-weight: var(--type-weight-semibold); }
+.who-we-are__stat-card .stat-card__copy > p { color: var(--color-text-secondary); }
+.who-we-are__history { padding: var(--collection-section-block-padding) var(--page-gutter); background: var(--color-surface-secondary); }
+.who-we-are__people { position: relative; min-height: 1024px; display: grid; place-items: center; overflow: hidden; color: var(--color-on-brand); background: var(--ds-brand-hover); }
+.who-we-are__people-collage { position: absolute; inset: 0; overflow: hidden; }
+.who-we-are__people-photo { position: absolute; width: 30%; height: 45%; object-fit: cover; border-radius: var(--radius-image); opacity: .8; }
+.who-we-are__people-photo--1 { top: -25%; left: 52%; height: 52%; }
+.who-we-are__people-photo--2 { top: -8%; right: -20%; opacity: .7; }
+.who-we-are__people-photo--3 { bottom: 14%; left: -12%; width: 31%; height: 27%; opacity: .6; }
+.who-we-are__people-photo--4 { bottom: -24%; left: 19%; width: 28%; height: 50%; }
+.who-we-are__people-photo--5 { top: -14%; left: 23%; width: 25%; height: 40%; opacity: .4; }
+.who-we-are__people-photo--6 { top: 50%; right: -20%; width: 35%; height: 34%; opacity: .5; }
+.who-we-are__people-photo--7 { top: 14%; left: -12%; width: 30%; height: 36%; }
+.who-we-are__people-photo--8 { bottom: -6%; left: 50%; width: 17%; height: 26%; }
+.who-we-are__people-photo--9 { top: 70%; right: 16%; width: 198px; height: 24%; }
+.who-we-are__people-copy { z-index: 1; width: min(calc(100% - var(--page-gutter) * 2), 600px); padding: 32px 0; display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+.who-we-are__people-copy > p { margin: 0; color: var(--color-inverse-secondary); font-size: var(--type-body); line-height: var(--type-body-leading); }
+.who-we-are__people-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.who-we-are__testimonial { padding: var(--page-block-padding) var(--page-gutter); display: grid; place-items: center; color: var(--color-on-brand); background: var(--ds-brand-hover); text-align: center; }
+.who-we-are__testimonial-inner { width: min(100%, 1040px); display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.who-we-are__testimonial-label { margin: 0; font-size: var(--type-body-small); line-height: var(--type-body-small-leading); color: var(--palette-blue-light); }
+.who-we-are__testimonial blockquote { max-width: 900px; margin: 0; color: var(--palette-blue-light); font-size: var(--type-heading-2); line-height: var(--type-heading-2-leading); font-weight: var(--type-weight-medium); letter-spacing: var(--type-heading-2-tracking); }
+.who-we-are__testimonial-attribution { margin: 0; font-size: var(--type-body-small); line-height: var(--type-body-small-leading); }
+.who-we-are__learning { padding: var(--collection-section-block-padding) var(--page-gutter); background: var(--color-surface); }
+.who-we-are__learning-grid { width: min(100%, var(--content-width)); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--collection-section-item-gap); }
+.who-we-are__quote { position: relative; min-height: 850px; padding: var(--text-image-overlap-top-padding) var(--text-image-overlap-inline-padding) var(--text-image-overlap-bottom-padding); display: flex; align-items: center; overflow: hidden; background: var(--color-surface); }
+.who-we-are__quote-image { position: absolute; top: 0; right: var(--page-gutter); bottom: 0; width: 52%; }
+.who-we-are__quote-image img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-image); }
+.who-we-are__quote-card { z-index: 1; width: min(75%, 900px); margin: 0; padding: var(--text-image-overlap-card-block-padding) var(--text-image-overlap-card-inline-padding); display: grid; grid-template-columns: 66px minmax(0, 1fr); gap: 12px; background: var(--color-surface); }
+.who-we-are__quote-mark { color: var(--color-link); font-family: var(--type-font-family); font-size: var(--type-display-1); line-height: var(--type-quote-mark-leading); }
+.who-we-are__quote-card > div { display: flex; flex-direction: column; gap: 36px; }
+.who-we-are__quote-card p { margin: 0; font-size: var(--type-heading-3); line-height: var(--type-heading-3-leading); letter-spacing: var(--type-heading-3-tracking); }
+.who-we-are__quote-card footer { display: flex; flex-direction: column; gap: 4px; font-size: var(--type-heading-4); line-height: var(--type-heading-4-leading); }
+.who-we-are__quote-card footer strong { font-weight: var(--type-weight-regular); }
+.who-we-are__quote-card footer span { color: var(--color-text-secondary); }
+.who-we-are__values { padding: var(--section-header-content-gap) var(--page-gutter) var(--collection-section-block-padding); background: var(--color-surface); }
+.who-we-are__values-carousel { position: relative; width: min(100%, var(--content-width)); margin: 0 auto; }
+.who-we-are__values-carousel .carousel-controls { height: 100%; }
+.who-we-are__values-grid { display: flex; gap: var(--collection-section-item-gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.who-we-are__values-grid::-webkit-scrollbar { display: none; }
+.who-we-are__value-card { flex: 0 0 calc((100% - 2 * var(--collection-section-item-gap)) / 3); min-width: 0; min-height: 0; aspect-ratio: 1 / 1; border-radius: 8px; color: var(--color-on-brand); background: var(--ds-brand-default); scroll-snap-align: start; }
+.who-we-are__value-card .theme-card__content { height: 100%; min-height: 0; padding: 24px; }
+.who-we-are__value-card h3, .who-we-are__value-card .theme-card__description { color: var(--color-on-brand); }
+.who-we-are__value-card h3 { font-size: var(--type-heading-2); line-height: var(--type-heading-2-leading); }
+.who-we-are__value-card .theme-card__description { opacity: 1; }
+.who-we-are__story-hero::after { background: var(--overlay-image-medium); }
+.who-we-are__story-hero .hero-header__content { transform: none; }
+.who-we-are__story-hero h1 { white-space: pre-line; }
+
+@media (max-width: 1023px) {
+  .who-we-are__stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .who-we-are__learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .who-we-are__value-card { flex-basis: calc((100% - var(--collection-section-item-gap)) / 2); }
+  .who-we-are__quote-card { width: 82%; padding: 32px; }
+}
+
+@media (max-width: 640px) {
+  .who-we-are__hero .hero-header__content { width: calc(100% - var(--page-gutter) * 2); gap: 20px; }
+  .who-we-are__hero h1 { font-size: var(--type-display-2); }
+  .who-we-are__hero-actions { gap: 8px; }
+  .who-we-are__stats, .who-we-are__history, .who-we-are__learning { padding: var(--collection-section-block-padding) var(--page-gutter); }
+  .who-we-are__testimonial { padding: var(--page-block-padding) var(--page-gutter); }
+  .who-we-are__quote { padding: var(--text-image-overlap-top-padding) var(--text-image-overlap-inline-padding) var(--text-image-overlap-bottom-padding); }
+  .who-we-are__values { padding: var(--section-header-content-gap) var(--page-gutter) var(--collection-section-block-padding); }
+  .who-we-are__stats h2, .who-we-are__people-copy h2 { font-size: var(--type-heading-2); line-height: var(--type-heading-2-leading); }
+  .who-we-are__stats-grid, .who-we-are__learning-grid { grid-template-columns: minmax(0, 1fr); gap: var(--collection-section-item-gap); }
+  .who-we-are__value-card { flex-basis: min(84vw, 360px); }
+  .who-we-are__stat-card { min-height: 260px; }
+  .who-we-are__people { min-height: 760px; }
+  .who-we-are__people-photo { width: 40%; height: 24%; opacity: .42; }
+  .who-we-are__people-photo--1 { top: -4%; left: 56%; height: 24%; }
+  .who-we-are__people-photo--2 { top: 7%; right: -18%; }
+  .who-we-are__people-photo--3 { bottom: 10%; left: -18%; }
+  .who-we-are__people-photo--4 { bottom: -5%; left: 16%; width: 48%; height: 24%; }
+  .who-we-are__people-photo--5 { top: -8%; left: 10%; }
+  .who-we-are__people-photo--6 { top: 69%; right: -18%; }
+  .who-we-are__people-photo--7 { top: 17%; left: -20%; }
+  .who-we-are__people-photo--8 { bottom: -5%; left: 58%; }
+  .who-we-are__people-photo--9 { top: 72%; right: 36%; width: 30%; }
+  .who-we-are__people-copy { width: calc(100% - 32px); }
+  .who-we-are__people-actions { flex-direction: column; align-items: stretch; width: min(100%, 280px); }
+  .who-we-are__testimonial { padding-top: var(--page-block-padding); padding-bottom: var(--page-block-padding); }
+  .who-we-are__testimonial blockquote { font-size: var(--type-heading-4); line-height: var(--type-heading-4-leading); }
+  .who-we-are__learning-card { min-height: 340px; }
+  .who-we-are__quote { min-height: 0; display: flex; flex-direction: column; align-items: stretch; }
+  .who-we-are__quote-image { position: relative; inset: auto; width: 100%; height: 420px; }
+  .who-we-are__quote-card { width: 100%; margin-top: -56px; padding: var(--text-image-overlap-card-block-padding) var(--text-image-overlap-card-inline-padding); grid-template-columns: 32px minmax(0, 1fr); }
+  .who-we-are__quote-mark { font-size: var(--type-display-3); }
+  .who-we-are__quote-card p { font-size: var(--type-body); line-height: var(--type-body-leading); }
+  .who-we-are__quote-card footer { font-size: var(--type-body); line-height: var(--type-body-leading); }
+}

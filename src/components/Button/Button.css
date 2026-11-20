@@ -1,0 +1,41 @@
+.ds-button {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 50px;
+  padding: 12px 16px 12px 24px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  color: var(--color-on-brand);
+  background: var(--color-brand);
+  font: var(--type-weight-medium) var(--type-body-small)/var(--type-body-small-leading) var(--type-font-family);
+  letter-spacing: var(--type-tracking-normal);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+
+.ds-button:hover:not(:disabled):not([aria-disabled='true']) { background: var(--ds-brand-hover); }
+.ds-button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.ds-button:disabled, .ds-button[aria-disabled='true'] { opacity: .48; cursor: not-allowed; }
+.ds-button__label { display: block; }
+.ds-button__icon { width: 16px; height: 16px; flex: 0 0 16px; display: grid; place-items: center; }
+.ds-button__icon--end { width: 24px; height: 24px; flex-basis: 24px; }
+.ds-button__icon--end svg { width: 24px; height: 24px; }
+
+.ds-button--primary { border-color: var(--color-brand); color: var(--color-on-brand); background: var(--color-brand); }
+.ds-button--primary:hover:not(:disabled):not([aria-disabled='true']) { border-color: var(--color-brand); background: var(--ds-brand-hover); }
+.ds-button--secondary { border-color: var(--color-border-strong); color: var(--color-text); background: var(--color-surface-secondary); }
+.ds-button--secondary:hover:not(:disabled):not([aria-disabled='true']) { border-color: var(--color-border-strong); color: var(--color-text); background: var(--color-surface-hover); }
+.ds-button--tertiary { border-color: transparent; padding-right: 0; padding-left: 0; color: inherit; background: transparent; }
+.ds-button--tertiary:hover:not(:disabled):not([aria-disabled='true']) { border-color: transparent; color: var(--color-text); background: transparent; }
+.section-heading--light .ds-button--tertiary:hover:not(:disabled):not([aria-disabled='true']) { color: var(--color-inverse-secondary); }
+.ds-button--outline { border-color: var(--color-outline-on-brand); padding: 0 17px 0 24px; color: inherit; background: var(--overlay-button); }
+.ds-button--outline:hover:not(:disabled):not([aria-disabled='true']) { border-color: var(--color-on-brand); color: var(--ink); background: var(--color-surface); }

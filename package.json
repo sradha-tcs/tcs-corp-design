@@ -1,0 +1,41 @@
+{
+  "name": "tcs-homepage",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "content:refresh": "node scripts/refresh-content.mjs",
+    "content:test": "node --test scripts/content-source.test.mjs src/data/feeds.test.js",
+    "canvas:server": "node --env-file-if-exists=.env.local server/canvas-api.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "6.2.1",
+    "lucide-react": "1.69.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-markdown": "^10.1.0",
+    "vite": "8.3.6"
+  },
+  "devDependencies": {
+    "@chromatic-com/storybook": "latest",
+    "@storybook/addon-a11y": "^10.6.6",
+    "@storybook/addon-docs": "^10.6.6",
+    "@storybook/addon-mcp": "^10.6.6",
+    "@storybook/addon-vitest": "^10.6.6",
+    "@storybook/react-vite": "^10.6.6",
+    "@vitest/browser-playwright": "latest",
+    "@vitest/coverage-v8": "latest",
+    "cheerio": "^1.2.0",
+    "playwright": "latest",
+    "prop-types": "latest",
+    "robots-parser": "^3.0.1",
+    "sharp": "^0.35.5",
+    "storybook": "^10.6.6",
+    "vitest": "latest"
+  }
+}

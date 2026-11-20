@@ -1,0 +1,29 @@
+.what-we-do-page { background: var(--ds-brand-hover); color: var(--color-on-brand); }
+.what-we-do__hero { background: var(--ds-brand-hover); }
+.what-we-do__hero::after { background: var(--ds-brand-hover); }
+.what-we-do__hero h1 { white-space: pre-line; }
+.what-we-do__hero .hero-header__content { z-index: 2; }
+.what-we-do__hero-art { position: absolute; z-index: 1; inset: 0; opacity: .3; pointer-events: none; }
+.what-we-do__hero-art .pillar-diagram { transform: scale(1.25); transform-origin: center; }
+.what-we-do__autonomy-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.what-we-do__autonomy-copy h2 { margin-bottom: 16px; color: var(--color-inverse-secondary); }
+.what-we-do__autonomy-copy > p { margin: 0; max-width: 600px; font: var(--type-weight-regular) var(--type-heading-3)/var(--type-heading-3-leading) var(--type-font-family); letter-spacing: var(--type-tracking-normal); }
+.what-we-do__levels { list-style: none; margin: 0; padding: 0; }
+.what-we-do__levels li { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 28px 0; border-bottom: 1px solid color-mix(in srgb, var(--color-on-brand) 25%, transparent); }
+.what-we-do__levels li:first-child { padding-top: 0; }
+.what-we-do__levels li > div { min-width: 0; }
+.what-we-do__levels h3 { margin: 0 0 12px; font: var(--type-weight-medium) var(--type-heading-4)/var(--type-heading-4-leading) var(--type-font-family); letter-spacing: var(--type-tracking-normal); }
+.what-we-do__levels p { margin: 0; max-width: 38ch; color: var(--color-inverse-secondary); font: var(--type-body-weight) var(--type-body)/var(--type-body-leading) var(--type-font-family); }
+.what-we-do__levels .ds-button { flex: 0 0 auto; color: var(--color-inverse-secondary); }
+.what-we-do__levels .ds-button:hover { color: var(--color-on-brand); }
+.what-we-do-page .feature-card-carousel { color: var(--color-text); }
+
+@media (max-width: 1023px) {
+  .what-we-do__autonomy-grid { gap: 32px; }
+  .what-we-do__autonomy-copy > p { font-size: var(--type-heading-4); line-height: var(--type-heading-4-leading); }
+}
+
+@media (max-width: 640px) {
+  .what-we-do__autonomy-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .what-we-do__levels h3 { font-size: var(--type-heading-5); line-height: var(--type-heading-5-leading); }
+}

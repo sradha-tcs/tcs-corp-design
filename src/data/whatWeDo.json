@@ -1,0 +1,63 @@
+{
+  "hero": {
+    "title": "Built on infrastructure\nPowered by Intelligence",
+    "eyebrow": "What we do",
+    "backgroundImage": "/assets/what-we-do-hero-source.png",
+    "graphic": "/assets/what-we-do-intelligence.png"
+  },
+  "intro": {
+    "lead": "As AI reshapes our world, we help clients move from Infrastructure to Intelligence",
+    "ending": "connecting human ingenuity and technology to deliver competitive advantage"
+  },
+  "pillars": [
+    {
+      "id": "hardware-infrastructure",
+      "title": "Hardware and infrastructure",
+      "description": "The foundational layer powers AI at scale, providing the compute and infrastructure backbone required for AI, including high-performance GPUs, specialised chips, scalable data centres, edge devices and cloud platforms.",
+      "capabilities": ["AI-led data centres", "Cloud", "Network solutions & services"]
+    },
+    {
+      "id": "models-data",
+      "title": "Models & data",
+      "description": "Large foundation models (LLMs/SLMs), domain-specific fine-tuned models, and industry-trained intelligence frameworks transform enterprise data into actionable intelligence. The data layer includes structured and unstructured data, pipelines, governance, and real-time access.",
+      "capabilities": ["Artificial intelligence", "Data & analytics"]
+    },
+    {
+      "id": "frameworks-tools",
+      "title": "Frameworks & tools",
+      "description": "This layer provides the platforms for operationalising AI and the tooling required to build, deploy, orchestrate, and govern AI solutions at scale.",
+      "capabilities": ["Cybersecurity", "Consulting"]
+    },
+    {
+      "id": "applications-agents",
+      "title": "Applications & agents",
+      "description": "This layer embeds AI into business processes including intelligent enterprise applications, industry-specific AI solutions, and autonomous agents and virtual workers. Together, these solutions embed AI directly into core business workflows.",
+      "capabilities": ["Enterprise solutions", "Cognitive business operations"]
+    },
+    {
+      "id": "intelligence-action",
+      "title": "Intelligence in action",
+      "description": "The final layer bridges the digital and the physical, connecting AI systems to real-world outcomes through physical AI systems such as robotics and edge AI, as well as conversational and visual interfaces, and decision intelligence embedded within operations.",
+      "capabilities": ["Industrial autonomy & engineering", "TCS Interactive", "Sustainability services"]
+    }
+  ],
+  "impact": {
+    "title": "Intelligence in action",
+    "actionLabel": "More impact",
+    "actionHref": "/insights",
+    "leadImage": "/assets/what-we-do-itvx.png"
+  },
+  "autonomy": {
+    "title": "Human + AI service autonomy model",
+    "ending": "connecting human ingenuity and technology to deliver competitive advantage",
+    "eyebrow": "Models & data",
+    "description": "Models and data form AI's intelligence layer, combining foundation models, specialised architectures, curated datasets and retrieval systems to produce relevant outputs.",
+    "levels": [
+      { "title": "Tool", "description": "Work done by humans using general purpose AI tools" },
+      { "title": "Assistant", "description": "Work done by humans using integrated specialised AI assistants" },
+      { "title": "Supervised agent", "description": "Parts of work done by AI agents with human supervision guardrails" },
+      { "title": "Autonomous AI workforce", "description": "AI agents work autonomously; humans set goals and override as requested" },
+      { "title": "Agentic enterprise", "description": "Self-learning AI systems set goals and operate full value chains across the enterprise" }
+    ]
+  }
+}

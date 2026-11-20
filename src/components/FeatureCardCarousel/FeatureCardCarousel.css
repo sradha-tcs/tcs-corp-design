@@ -1,0 +1,10 @@
+.feature-card-carousel { background: var(--color-surface); }
+.feature-card-carousel__viewport { position: relative; }
+.feature-card-carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.feature-card-carousel__track::-webkit-scrollbar { display: none; }
+.feature-card-carousel__card { width: 100%; min-width: 0; flex: 0 0 100%; scroll-snap-align: start; }
+.feature-card-carousel .carousel-controls { height: 100%; }
+
+@media (max-width: 640px) {
+  .feature-card-carousel .section-heading { align-items: flex-start; flex-direction: column; }
+}

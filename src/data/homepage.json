@@ -1,0 +1,388 @@
+{
+  "hero": {
+    "id": "top",
+    "logoHref": "#top",
+    "logoImage": "/assets/tcs-logo.svg",
+    "logoAlt": "TCS",
+    "secondaryLogoImage": "/assets/tcs-brand-symbol.svg",
+    "secondaryLogoAlt": "TCS brand symbol",
+    "eyebrow": "Infrastructure to intelligence",
+    "title": "We help brands turn AI ambition into competitive advantage",
+    "backgroundImage": "/assets/hero-header.png",
+    "backgroundVideo": "/jaguar_s11_reveal_16x9.mp4",
+    "emblemImage": "/assets/hero-emblem.svg",
+    "ctaLabel": "Transform your business",
+    "ctaHref": "#transformation"
+  },
+  "intro": {
+    "id": "home-intro",
+    "label": "From ambition to impact",
+    "lead": "As an AI-led services company, we combine global technology leadership with deep industry expertise to help enterprises",
+    "ending": "build, scale, and realize lasting value",
+    "separator": " "
+  },
+  "transformation": {
+    "id": "transformation",
+    "title": "Transformation themes",
+    "actionHref": "/insights",
+    "items": [
+      {
+        "eyebrow": "AI adoption",
+        "title": "From transactions to intelligent interactions",
+        "description": "Discover how AI is transforming banking operations and creating smarter, more responsive customer experiences.",
+        "backgroundColor": "var(--ds-brand-hover)",
+        "labelColor": "var(--ds-neutral-secondary)",
+        "headingColor": "var(--ds-neutral-white)",
+        "bodyColor": "var(--ds-neutral-white)"
+      },
+      {
+        "eyebrow": "Cloud modernisation",
+        "title": "Modernise the cloud. Power what’s next.",
+        "description": "Build a cloud foundation that helps your business adapt, innovate and grow.",
+        "image": "/assets/theme-cloud-modernisation.png",
+        "imagePosition": {
+          "left": "-3.52%",
+          "top": "-17.54%",
+          "width": "107.04%",
+          "height": "117.53%"
+        },
+        "backgroundColor": "var(--palette-blue-muted)",
+        "labelColor": "var(--ds-neutral-default)",
+        "headingColor": "var(--ds-neutral-default)",
+        "bodyColor": "var(--ds-neutral-default)"
+      },
+      {
+        "eyebrow": "Digital transformation",
+        "title": "Reimagining how your business works",
+        "description": "Bring people, processes and technology together to unlock agility, intelligence and growth.",
+        "backgroundColor": "var(--ds-brand-accessible)",
+        "labelColor": "var(--ds-neutral-secondary)",
+        "headingColor": "var(--ds-neutral-white)",
+        "bodyColor": "var(--ds-neutral-white)"
+      },
+      {
+        "eyebrow": "Cyber resilience",
+        "title": "Protect what’s next",
+        "description": "Strengthen your cyber resilience to protect your business, build trust and prepare for what comes next.",
+        "image": "/assets/theme-cyber-resilience.png",
+        "imagePosition": {
+          "left": "-11.43%",
+          "top": "-21.14%",
+          "width": "129.82%",
+          "height": "129.77%"
+        },
+        "backgroundColor": "var(--palette-blue-muted)",
+        "labelColor": "var(--ds-neutral-default)",
+        "headingColor": "var(--ds-neutral-default)",
+        "bodyColor": "var(--ds-neutral-default)"
+      }
+    ]
+  },
+  "insights": {
+    "id": "insights",
+    "title": "Insights & Opinions",
+    "featured": {
+      "image": "/assets/insight-asset-01.png",
+      "metadata": [
+        "Banking",
+        "AI",
+        "14 min read"
+      ],
+      "title": "Enabling banking innovation & resilience for core modernisation",
+      "author": {
+        "name": "Priya Sharma",
+        "role": "BFSI Head",
+        "image": "/assets/insight-asset-10.png"
+      }
+    },
+    "items": [
+      {
+        "type": "article",
+        "image": "/assets/article-sovereign-cloud.png",
+        "imagePosition": {
+          "left": "-10.34%",
+          "top": "-10.62%",
+          "width": "116.5%",
+          "height": "116.5%"
+        },
+        "category": "AI",
+        "readTime": "4m",
+        "title": "TCS partners with Zoho Corp\u2019s ManageEngine to supercharge sovereign cloud adoption in",
+        "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting. ."
+      },
+      {
+        "type": "article",
+        "image": "/assets/article-factory-floor.png",
+        "category": "Baekert",
+        "readTime": "14m",
+        "title": "Foresight on the factory floor \u2014 How a digital Twin reduced logistics costs by 14%",
+        "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters,"
+      },
+      {
+        "type": "article",
+        "image": "/assets/article-remote-workforce.png",
+        "category": "Operations",
+        "readTime": "4m",
+        "title": "Building a powerful and passionate remote workforce",
+        "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting."
+      },
+      {
+        "type": "article",
+        "image": "/assets/article-agentic-hr.png",
+        "category": "CPG",
+        "readTime": "14m",
+        "title": "Agentic AI in HR: How CHRO\u2019s are creating future ready enterprises",
+        "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting. ."
+      }
+    ]
+  },
+  "caseStudies": {
+    "id": "case-studies",
+    "title": "Intelligence in Action",
+    "actionLabel": "More case studies",
+    "actionHref": "#case-studies",
+    "items": [
+      {
+        "image": "/assets/case-verizon.png",
+        "company": "Verizon",
+        "industry": "Streaming",
+        "title": "Increasing streaming hours by 33% on the UK’s freshest platform"
+      },
+      {
+        "image": "/assets/case-nationwide.png",
+        "company": "Nationwide",
+        "industry": "Banking",
+        "title": "Reimagining banking for the future of AI"
+      },
+      {
+        "image": "/assets/case-huntington.png",
+        "company": "Huntington",
+        "industry": "Digital experience",
+        "title": "Transforming digital acquisition through a high-performing landing page"
+      }
+    ]
+  },
+  "news": {
+    "id": "news",
+    "title": "Good evening, here’s what’s new",
+    "actionLabel": "See all news",
+    "actionHref": "#news",
+    "items": [
+      {
+        "category": "Sponsorships",
+        "label": "Jaguar",
+        "title": "TCS and Jaguar renew Formula E sponsorship",
+        "href": "#news"
+      },
+      {
+        "category": "Partnerships",
+        "label": "News",
+        "title": "TCS becomes Technology and Innovation Partner for New York’s Terminal One at JFK Airport",
+        "href": "#news"
+      },
+      {
+        "category": "Results",
+        "label": "Investor relations",
+        "title": "TCS reports strong Q2 performance and strategic growth",
+        "href": "#news"
+      }
+    ]
+  },
+  "careers": {
+    "id": "careers",
+    "eyebrow": "Your future starts here",
+    "title": "Shape the future at TCS",
+    "description": "Our teams are leading change on every front. From deploying the most advanced and complex technologies for the world’s most iconic companies, to building a greener, more inclusive and healthier world.",
+    "actions": [
+      {
+        "label": "Find a role",
+        "href": "#careers",
+        "variant": "outline"
+      },
+      {
+        "label": "Life at TCS",
+        "href": "#careers",
+        "variant": "outline"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/assets/career-01.png",
+        "position": "one"
+      },
+      {
+        "src": "/assets/career-02.png",
+        "position": "two"
+      },
+      {
+        "src": "/assets/career-03.png",
+        "position": "three"
+      },
+      {
+        "src": "/assets/career-04.png",
+        "position": "four"
+      },
+      {
+        "src": "/assets/career-05.png",
+        "position": "five"
+      },
+      {
+        "src": "/assets/career-02.png",
+        "position": "six"
+      },
+      {
+        "src": "/assets/career-03.png",
+        "position": "seven"
+      },
+      {
+        "src": "/assets/career-08.png",
+        "position": "eight"
+      },
+      {
+        "src": "/assets/career-09.png",
+        "position": "nine"
+      }
+    ]
+  },
+  "footer": {
+    "id": "contact",
+    "title": "Let’s build the\nfuture together",
+    "quickLinks": [
+      [
+        {
+          "label": "Solve a challenge",
+          "prompt": "Help me solve a business challenge"
+        },
+        {
+          "label": "Discover our capabilities",
+          "prompt": "What capabilities does TCS offer?"
+        },
+        {
+          "label": "Invest in TCS",
+          "prompt": "Where can I find TCS investor information?"
+        }
+      ],
+      [
+        {
+          "label": "Find a role with TCS",
+          "prompt": "Help me find a role with TCS"
+        },
+        {
+          "label": "Speak to an expert",
+          "prompt": "I would like to speak to a TCS expert"
+        }
+      ]
+    ],
+    "copyright": "© Tata Consultancy Services 2027",
+    "privacyLabel": "Privacy & Terms",
+    "privacyHref": "#contact"
+  },
+  "navigation": {
+    "prompts": [
+      "Ask us a question",
+      "Ask us about AI transformation",
+      "Ask for a session with our experts",
+      "Ask us about our services",
+      "Ask us how we can help your business"
+    ],
+    "links": [
+      {
+        "label": "What we do",
+        "href": "/what-we-do",
+        "groups": [
+          {
+            "label": "Industries",
+            "items": [
+              { "label": "Banking", "href": "https://www.tcs.com/what-we-do/industries/banking" },
+              { "label": "Capital Markets", "href": "https://www.tcs.com/what-we-do/industries/capital-markets" },
+              { "label": "Communications, Media & Technology", "href": "https://www.tcs.com/what-we-do/industries/communications-media-information-services" },
+              { "label": "Consumer Goods & Distribution", "href": "https://www.tcs.com/what-we-do/industries/consumer-packaged-goods-and-distribution" },
+              { "label": "Education", "href": "https://www.tcs.com/what-we-do/industries/education" },
+              { "label": "Energy, Resources & Utilities", "href": "https://www.tcs.com/what-we-do/industries/energy-resources-utilities" },
+              { "label": "Healthcare", "href": "https://www.tcs.com/what-we-do/industries/healthcare" },
+              { "label": "High Tech", "href": "https://www.tcs.com/what-we-do/industries/high-tech" },
+              { "label": "Insurance", "href": "https://www.tcs.com/what-we-do/industries/insurance" },
+              { "label": "Life Sciences", "href": "https://www.tcs.com/what-we-do/industries/life-sciences" },
+              { "label": "Manufacturing", "href": "https://www.tcs.com/what-we-do/industries/manufacturing" },
+              { "label": "Retail", "href": "https://www.tcs.com/what-we-do/industries/retail" },
+              { "label": "Travel & Logistics", "href": "https://www.tcs.com/what-we-do/industries/travel-logistics" }
+            ]
+          },
+          {
+            "label": "Services",
+            "items": [
+              { "label": "Artificial Intelligence & Data", "href": "https://www.tcs.com/what-we-do/services" },
+              { "label": "Cloud", "href": "https://www.tcs.com/what-we-do/services/cloud" },
+              { "label": "Cognitive Business Operations", "href": "https://www.tcs.com/what-we-do/services/cognitive-business-operations" },
+              { "label": "Consulting", "href": "https://www.tcs.com/what-we-do/services/consulting" },
+              { "label": "Cybersecurity", "href": "https://www.tcs.com/what-we-do/services/cybersecurity" },
+              { "label": "Enterprise Solutions", "href": "https://www.tcs.com/what-we-do/services/enterprise-solutions" },
+              { "label": "IoT & Digital Engineering", "href": "https://www.tcs.com/what-we-do/services/iot-digital-engineering" },
+              { "label": "Network Solutions & Services", "href": "https://www.tcs.com/what-we-do/services" }
+            ]
+          },
+          {
+            "label": "Products",
+            "items": [
+              { "label": "TCS BaNCS", "href": "https://www.tcs.com/what-we-do/products-platforms/tcs-bancs" },
+              { "label": "TCS HOBS", "href": "https://www.tcs.com/what-we-do/products-platforms/tcs-hobs" },
+              { "label": "TCS MasterCraft", "href": "https://www.tcs.com/what-we-do/products-platforms/tcs-mastercraft" }
+            ]
+          },
+          { "label": "Customers", "href": "https://www.tcs.com/what-we-do/customers" },
+          { "label": "Partnerships", "href": "https://www.tcs.com/partnerships" },
+          { "label": "Research & Innovation", "href": "https://www.tcs.com/what-we-do/research" }
+        ]
+      },
+      {
+        "label": "Who we are",
+        "href": "/who-we-are",
+        "groups": [
+          { "label": "History", "href": "/who-we-are#who-we-are-intro" },
+          { "label": "Brand", "href": "/who-we-are#top" },
+          { "label": "Leadership", "href": "/who-we-are#people" },
+          { "label": "Community", "href": "/who-we-are#people" },
+          { "label": "Values", "href": "/who-we-are#who-we-are-values-intro" },
+          { "label": "Recognition", "href": "/who-we-are#who-we-are-stats-title" }
+        ]
+      },
+      {
+        "label": "Insights",
+        "href": "/insights",
+        "groups": [
+          { "label": "Customer stories", "href": "https://www.tcs.com/insights/customer-stories" },
+          { "label": "Events", "href": "https://www.tcs.com/who-we-are/events" },
+          { "label": "Analyst recognition", "href": "https://www.tcs.com/who-we-are/newsroom/analyst-reports" },
+          { "label": "Global studies", "href": "https://www.tcs.com/insights/global-studies" }
+        ]
+      },
+      {
+        "label": "Careers",
+        "href": "#careers",
+        "groups": [
+          { "label": "Explore careers", "href": "/#careers" }
+        ]
+      },
+      {
+        "label": "News & Events",
+        "href": "#news",
+        "groups": [
+          { "label": "News alerts", "href": "https://www.tcs.com/who-we-are/newsroom/news-alert" },
+          { "label": "Press releases", "href": "https://www.tcs.com/who-we-are/newsroom" },
+          { "label": "Media tools", "href": "https://www.tcs.com/who-we-are/newsroom" }
+        ]
+      },
+      {
+        "label": "Investors",
+        "href": "https://www.tcs.com/investor-relations",
+        "groups": [
+          { "label": "Management", "href": "https://www.tcs.com/investor-relations#management" },
+          { "label": "Financials", "href": "https://www.tcs.com/investor-relations#financials" },
+          { "label": "News & Events", "href": "https://www.tcs.com/investor-relations#news-and-events" },
+          { "label": "ESG", "href": "https://www.tcs.com/investor-relations#esg" },
+          { "label": "Resources", "href": "https://www.tcs.com/investor-relations#resources" }
+        ]
+      }
+    ]
+  }
+}

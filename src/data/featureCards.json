@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "metadata": ["Bekaert", "Manufacturing"],
+      "title": "Two decades of co-innovation: Bekaert’s transformation journey",
+      "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting. We explore the structural realities of orchestrating human-AI machine collaborations at scale.",
+      "image": "/assets/feature-card-bekaert.png"
+    },
+    {
+      "metadata": ["ITVX", "Media & entertainment"],
+      "title": "Transforming how audiences discover and experience content",
+      "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting. We explore the structural realities of orchestrating human-AI machine collaborations at scale.",
+      "image": "/assets/feature-card-itvx.png"
+    },
+    {
+      "metadata": ["Tata Motors", "Automotive"],
+      "title": "AI and human engineering expertise to help TATA Motors design safer vehicles",
+      "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting. We explore the structural realities of orchestrating human-AI machine collaborations at scale.",
+      "image": "/assets/feature-card-tata-motors.png"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+.history-timeline { position: relative; display: flex; flex-direction: column; gap: 24px; }
+.history-timeline .carousel-controls { height: 100%; }
+.history-timeline__range { display: flex; align-items: center; gap: 16px; font-size: var(--type-heading-4); line-height: var(--type-heading-4-leading); }
+.history-timeline__rule { position: relative; flex: 1; height: 1px; background: var(--color-surface-hover); }
+.history-timeline__rule span { position: absolute; inset: 0 auto 0 0; width: 14%; background: var(--ink); }
+.history-timeline__viewport { overflow: hidden; }
+.history-timeline__track { display: flex; align-items: flex-end; gap: 16px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.history-timeline__track::-webkit-scrollbar { display: none; }
+.history-timeline__card { flex: 0 0 380px; height: 580px; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; border-top: 1px solid var(--color-border); scroll-snap-align: start; }
+.history-timeline__card > img { width: 100%; min-height: 0; flex: 1; object-fit: cover; border-radius: var(--radius-image); background: var(--color-surface-secondary); }
+.history-timeline__copy { padding: 8px 12px 12px; display: flex; flex-direction: column; gap: 12px; }
+.history-timeline__year { margin: 0; font-size: var(--type-heading-2); line-height: var(--type-heading-2-leading); font-weight: var(--type-weight-semibold); }
+.history-timeline__copy h3 { margin: 0; font-size: var(--type-heading-5); line-height: var(--type-heading-5-leading); font-weight: var(--type-weight-medium); overflow-wrap: anywhere; }
+.history-timeline__description { margin: 0; color: var(--color-text-secondary); font-size: var(--type-label); line-height: var(--type-label-leading); overflow-wrap: anywhere; }
+.history-timeline__end { flex: 0 0 270px; height: 100%; display: grid; place-items: center; border: 1px solid var(--color-border); color: var(--color-text-secondary); font: var(--type-style-italic) var(--type-weight-regular) var(--type-heading-5)/var(--type-heading-5-leading) var(--type-font-family); scroll-snap-align: start; }
+@media (max-width: 640px) {
+  .history-timeline { gap: 16px; }
+  .history-timeline__card { flex-basis: min(84vw, 360px); height: 500px; }
+  .history-timeline__end { flex-basis: 84vw; }
+}
