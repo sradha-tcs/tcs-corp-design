@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import Button from '../Button/Button.jsx';
-import { ArticleCard } from '../Cards/Cards.jsx';
+import { ArticleCard, VideoCard } from '../Cards/Cards.jsx';
 import CarouselNavigation, { useCarouselNavigation } from '../CarouselNavigation/CarouselNavigation.jsx';
 import { ARTICLE_ITEMS } from '../../data/content.js';
 import './FourColumnSlider.css';
@@ -27,9 +27,11 @@ export default function FourColumnSlider({
         </div>}
         <div className="case-carousel four-column-slider__carousel">
           <div className="four-column-slider__track" ref={trackRef}>
-            {items.map((item, index) => renderItem
-              ? renderItem(item, index)
-              : <ArticleCard className="four-column-slider__card" item={item} key={`${item.title}-${index}`} />)}
+            {items.map((item, index) => {
+              if (renderItem) return renderItem(item, index);
+              if (item.kind === 'video') return <VideoCard item={item} key={`${item.title}-${index}`} />;
+              return <ArticleCard className="four-column-slider__card" item={item} key={`${item.title}-${index}`} />;
+            })}
           </div>
           <CarouselNavigation
             label="articles"

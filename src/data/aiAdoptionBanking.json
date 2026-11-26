@@ -1,0 +1,82 @@
+{
+  "title": "AI adoption in banking",
+  "tags": ["Agentic AI", "Banking"],
+  "description": "Banking is entering a new era, one in which AI does more than inform decisions; it can interpret intent, coordinate actions and deliver outcomes. The agentic bank brings intelligent agents together across customer journeys and enterprise operations, enabling banking that is more proactive, adaptive and personal. From anticipating financial needs to transforming risk, service and operations, intelligence moves from the edges of the bank into the flow of everyday decisions.",
+  "keyQuestion": "How can banks embrace greater AI autonomy without increasing operational, customer or regulatory risk?",
+  "filters": [
+    { "label": "AI & Data", "category": "AI & data" },
+    { "label": "Cloud", "category": "Cloud" },
+    { "label": "Customer Experience", "category": "Customer experience" },
+    { "label": "Banking", "category": "Banking" },
+    { "label": "Manufacturing", "category": "Manufacturing" }
+  ],
+  "featuredStory": {
+    "title": "Enabling banking\ninnovation & resilience\nfor core modernisation",
+    "imageAlt": "Close-up of a banking card and chip",
+    "topImage": "/assets/banking/ai-adoption-feature-top.webp",
+    "bottomImage": "/assets/banking/ai-adoption-feature-bottom.webp"
+  },
+  "collection": {
+    "title": "Related collection Banking Beyond Transactions",
+    "allInsightsHref": "/insights",
+    "sovereignCloudTitle": "TCS partners with Zoho Corp’s ManageEngine to supercharge sovereign cloud adoption in India",
+    "rows": [
+      ["agentic-bank", "remote-workforce", "verizon-growth", "sovereign-cloud"],
+      ["engagement-savings", "verizon-ai-adoption", "wisdom-impact", "factory-floor"]
+    ]
+  },
+  "verizonImpact": {
+    "id": "verizon-ai-adoption",
+    "kind": "case-study",
+    "image": "/assets/banking/ai-adoption-verizon-impact.webp",
+    "imageAlt": "A mobile banking app with personalized financial tools",
+    "company": "Verizon",
+    "industry": "Streaming",
+    "title": "Audience growth in a stagnant streaming market",
+    "categories": ["Customer experience"]
+  },
+  "activeUsersStat": {
+    "id": "active-users-stat",
+    "kind": "statistic",
+    "eyebrow": "Overline",
+    "stat": "89%",
+    "label": "Stabilised Daily Active Users",
+    "description": "Streamlined content management across the platform drove a significant rise in organic traffic.",
+    "image": "/assets/banking/ai-adoption-stat-texture.webp",
+    "backgroundColor": "var(--color-surface-tertiary)",
+    "textColor": "var(--color-text)",
+    "descriptionColor": "var(--color-text-secondary)",
+    "eyebrowColor": "var(--color-text-secondary)",
+    "categories": ["Banking", "AI & data"]
+  },
+  "capabilities": {
+    "title": "Related capabilities",
+    "servicesHref": "/what-we-do",
+    "items": [
+      {
+        "title": "Banking specific use-case consulting",
+        "description": "Reimagining banking through intelligent operations, personalised experiences and trust at every interaction",
+        "href": "/what-we-do"
+      },
+      {
+        "title": "Business model transformation",
+        "description": "Anticipating consumer demand and creating more responsive, connected supply chains",
+        "href": "/what-we-do"
+      },
+      {
+        "title": "AI agent design",
+        "description": "Unlocking growth through intelligent networks, compelling content and connected customer experiences",
+        "href": "/what-we-do"
+      },
+      {
+        "title": "Risk, compliance & responsible AI",
+        "description": "Expanding access and personalising learning for a world of changing skills",
+        "href": "/what-we-do"
+      }
+    ]
+  },
+  "relatedCollection": {
+    "title": "Related collection Banking Beyond Transactions",
+    "actionHref": "/insights"
+  }
+}

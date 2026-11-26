@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react';
+import GlowOutline, { WIDE_HALO } from '../GlowOutline/GlowOutline.jsx';
 import './Pill.css';
 
 export default function Pill({
@@ -21,6 +22,7 @@ export default function Pill({
     <>
       <span className="filter-pill__label">{children}</span>
       {showChevron && <ChevronDown className="filter-pill__chevron" size={20} aria-hidden="true" />}
+      <GlowOutline {...WIDE_HALO} />
     </>
   );
 

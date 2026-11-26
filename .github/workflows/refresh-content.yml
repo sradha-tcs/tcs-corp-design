@@ -1,0 +1,63 @@
+name: Refresh TCS content
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Refresh now instead of waiting for the four-day interval
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: tcs-content-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Refresh due feeds
+        env:
+          FORCE_REFRESH: ${{ inputs.force || 'false' }}
+        run: |
+          if [ "$FORCE_REFRESH" = "true" ]; then
+            npm run content:refresh
+          else
+            npm run content:refresh -- --if-due
+          fi
+      - run: npm run content:test
+      - run: npm run build
+      - name: Propose validated feed updates
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: automation/tcs-content-refresh
+          delete-branch: true
+          commit-message: 'content: refresh TCS content buckets'
+          title: 'Refresh TCS content feeds'
+          body: |
+            Automated refresh of the five public TCS content feeds: news releases, perspectives, blogs, research and events.
+
+            Each bucket contains ten validated items, with publication/update date provenance, summaries, images and original links. Existing feed files are retained if collection or validation fails.
+
+            Review the content changes before merging. Merging and deployment publish the new snapshot; this workflow does not modify component code.
+          add-paths: |
+            src/data/feeds/news-releases.json
+            src/data/feeds/perspectives.json
+            src/data/feeds/blogs.json
+            src/data/feeds/research.json
+            src/data/feeds/events.json
+            public/assets/feeds/**

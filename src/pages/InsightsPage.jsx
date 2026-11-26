@@ -2,7 +2,7 @@ import { useRef } from 'react';
 import HeroHeader from '../components/HeroHeader/HeroHeader.jsx';
 import IntroStatement from '../components/IntroStatement/IntroStatement.jsx';
 import FloatingPromptBar from '../components/FloatingPromptBar/FloatingPromptBar.jsx';
-import MixedGrid from '../components/MixedGrid/MixedGrid.jsx';
+import FilteredGrid from '../components/ContentGrid/FilteredGrid.jsx';
 import FourColumnSlider from '../components/FourColumnSlider/FourColumnSlider.jsx';
 import { BLOG_ITEMS, PERSPECTIVE_ITEMS } from '../data/feeds.js';
 import Footer from '../components/Footer/Footer.jsx';
@@ -33,7 +33,7 @@ export default function InsightsPage() {
         />
         <FourColumnSlider id="insights-perspectives" title="Perspectives" actionHref="https://www.tcs.com/insights/perspectives" items={PERSPECTIVE_ITEMS} />
         <FourColumnSlider id="insights-blogs" title="Blogs" actionHref="https://www.tcs.com/insights" items={BLOG_ITEMS} />
-        <MixedGrid id="insights-content" />
+        <FilteredGrid id="insights-content" title="All insights" />
       </main>
       <Footer footerPromptRef={footerPromptRef} rootPath="/" />
       <FloatingPromptBar footerPromptRef={footerPromptRef} />

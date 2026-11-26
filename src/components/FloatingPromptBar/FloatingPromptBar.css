@@ -1,4 +1,5 @@
 .floating-prompt-viewport {
+  --floating-prompt-max-width: 530px;
   position: fixed;
   inset: 0;
   z-index: 20;
@@ -34,7 +35,8 @@
 
 .floating-prompt__notice {
   position: absolute;
-  top: calc(100% + 6px);
+  top: auto;
+  bottom: calc(100% + 6px);
   right: 0;
   left: 0;
   margin: 0;
@@ -98,7 +100,7 @@
 .floating-prompt__bar-shell {
   position: absolute;
   bottom: 44px;
-  left: calc(50% + 33.5px);
+  left: 50%;
   z-index: 3;
   transform: translateX(-50%);
   pointer-events: none;
@@ -109,23 +111,29 @@
   position: relative;
   display: flex;
   align-items: center;
+  justify-content: center;
   pointer-events: none;
   transform: translateY(0);
   transition: transform .42s cubic-bezier(.32,.72,0,1);
   will-change: transform;
 }
 
-.floating-prompt-viewport--open .floating-prompt__bar-lift { transform: translateY(-77px); }
+.floating-prompt-viewport--open:not([data-following-footer]) .floating-prompt__bar-lift { transform: translateY(-81px); }
 .floating-prompt-viewport--takeover.floating-prompt-viewport--open .floating-prompt__bar-lift { transform: translateY(0); }
 
 .floating-prompt__bar {
+  --floating-prompt-surface: var(--color-surface);
+  --floating-prompt-text: var(--color-text);
+  --floating-prompt-secondary: var(--color-text-secondary);
+  --floating-prompt-border: var(--color-border-strong);
+  --floating-prompt-control-surface: var(--color-surface-secondary);
   position: relative;
-  width: 530px;
-  max-width: calc(100vw - 32px);
+  width: var(--floating-prompt-max-width);
+  max-width: min(var(--floating-prompt-max-width), calc(100vw - 32px));
   overflow: hidden;
-  border: 2px solid var(--color-border-strong);
+  border: 2px solid var(--floating-prompt-border);
   border-radius: 58px;
-  background: var(--color-surface);
+  background: var(--floating-prompt-surface);
   box-shadow: 0 8px 24px var(--color-shadow);
   -webkit-backdrop-filter: blur(40px);
   backdrop-filter: blur(40px);
@@ -133,10 +141,26 @@
   will-change: width;
 }
 
+.floating-prompt__bar[data-background='dark'] {
+  --floating-prompt-surface: #0c0c0d;
+  --floating-prompt-text: #ffffff;
+  --floating-prompt-secondary: #cdcdcd;
+  --floating-prompt-border: rgba(255, 255, 255, .8);
+  --floating-prompt-control-surface: #303030;
+}
+
+.floating-prompt__bar[data-background='light'] {
+  --floating-prompt-surface: #ffffff;
+  --floating-prompt-text: #0c0c0d;
+  --floating-prompt-secondary: #5a5a5a;
+  --floating-prompt-border: rgba(12, 12, 13, .8);
+  --floating-prompt-control-surface: #e8e8e8;
+}
+
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .floating-prompt__bar { background: var(--color-surface-glass); }
+  .floating-prompt__bar { background: color-mix(in srgb, var(--floating-prompt-surface) 72%, transparent); }
   .floating-prompt__bar[data-scrolled] {
-    background: var(--color-prompt-glass);
+    background: color-mix(in srgb, var(--floating-prompt-surface) 50%, transparent);
     -webkit-backdrop-filter: blur(12px) saturate(150%);
     backdrop-filter: blur(12px) saturate(150%);
   }
@@ -149,6 +173,10 @@
   padding: 10px 15px 10px 24px;
 }
 
+/* The GlowOutline halo sits on the lift wrapper because .floating-prompt__bar clips its own overflow. */
+.floating-prompt__bar-lift:has(.floating-prompt__bar:is(:hover, :focus-within)) > .glow-outline { opacity: 1; }
+.floating-prompt__bar-lift:has(.floating-prompt__bar:is(:hover, :focus-within)) > .glow-outline .glow-outline__run { animation-play-state: running; }
+
 .floating-prompt__prompt,
 .floating-prompt__input {
   flex: 1;
@@ -156,7 +184,7 @@
   height: 40px;
   border: 0;
   outline: 0;
-  color: var(--color-text);
+  color: var(--floating-prompt-text);
   background: transparent;
   font: var(--type-weight-medium) var(--type-body)/var(--type-body-leading) var(--type-font-family);
   letter-spacing: var(--type-tracking-normal);
@@ -164,21 +192,23 @@
 
 .floating-prompt__prompt {
   overflow: hidden;
-  padding: 0;
+  padding: 0 0 0 5px;
   text-align: left;
   cursor: text;
 }
+
+.floating-prompt__input { padding-left: 5px; }
 
 .floating-prompt__prompt-copy {
   display: block;
   overflow: hidden;
   text-overflow: clip;
   white-space: nowrap;
-  color: var(--color-text);
+  color: var(--floating-prompt-text);
   animation: floating-prompt-in .35s ease both;
 }
 
-.floating-prompt__input::placeholder { color: var(--color-text); opacity: 1; }
+.floating-prompt__input::placeholder { color: var(--floating-prompt-text); opacity: 1; }
 
 .floating-prompt__controls {
   display: flex;
@@ -193,7 +223,7 @@
   height: 40px;
   place-items: center;
   border: 0;
-  color: var(--color-text);
+  color: var(--floating-prompt-text);
   background: transparent;
   cursor: pointer;
 }
@@ -206,8 +236,8 @@
   place-items: center;
   border: 0;
   border-radius: 50%;
-  color: var(--color-text-secondary);
-  background: var(--color-surface-secondary);
+  color: var(--floating-prompt-secondary);
+  background: var(--floating-prompt-control-surface);
   cursor: pointer;
   transition: background .2s ease, color .2s ease;
 }
@@ -245,7 +275,19 @@
   flex-direction: column;
   align-items: center;
   overflow: visible;
+  opacity: 0;
+  transform: translateX(-50%) translateY(12px);
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 420ms cubic-bezier(.32,.72,0,1), transform 420ms cubic-bezier(.32,.72,0,1), visibility 0s linear 420ms;
+}
+
+.floating-prompt__desktop-menu--visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
   pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
 }
 
 .floating-prompt__primary-nav,
@@ -258,38 +300,10 @@
   max-width: 100%;
 }
 
-.floating-prompt__primary-nav {
-  animation: floating-menu-in .32s cubic-bezier(.32,.72,0,1) both;
-}
-
-.floating-prompt__primary-link,
-.floating-prompt__category-link {
-  min-height: 50px;
-  padding: 12px 24px;
-  color: var(--color-inverse-text);
-  background: color-mix(in srgb, var(--color-inverse-surface) 40%, transparent);
-  font-size: 16px;
-}
-
-.floating-prompt__primary-link:hover,
-.floating-prompt__category-link:hover {
-  color: var(--color-inverse-text);
-  background: color-mix(in srgb, var(--color-inverse-surface) 64%, transparent);
-}
-
 .floating-prompt__primary-item {
-  min-height: 50px;
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--color-border-strong);
-  border-radius: 9999px;
-  color: var(--color-inverse-text);
-  background: color-mix(in srgb, var(--color-inverse-surface) 40%, transparent);
-  transition: background .18s ease, border-color .18s ease;
-}
-
-.floating-prompt__primary-item:hover {
-  background: color-mix(in srgb, var(--color-inverse-surface) 64%, transparent);
+  padding: 0 20px 0 32px;
 }
 
 .floating-prompt__primary-item:focus-within {
@@ -299,18 +313,18 @@
 
 .floating-prompt__primary-item-link {
   min-height: 48px;
-  padding: 12px 8px 12px 24px;
+  padding: 0;
   display: flex;
   align-items: center;
   color: inherit;
-  font-size: 16px;
+  font: inherit;
   white-space: nowrap;
 }
 
 .floating-prompt__primary-item-toggle {
   width: 42px;
   height: 42px;
-  margin-right: 2px;
+  margin-right: 0;
   display: grid;
   flex: 0 0 42px;
   place-items: center;
@@ -324,7 +338,7 @@
 
 .floating-prompt__primary-item-toggle:hover,
 .floating-prompt__primary-item-toggle[aria-expanded='true'] {
-  background: color-mix(in srgb, var(--color-inverse-surface) 36%, transparent);
+  background: var(--color-surface-hover);
 }
 
 .floating-prompt__primary-item-toggle:focus-visible {
@@ -421,7 +435,7 @@
     z-index: 3;
   }
 
-  .floating-prompt__bar { width: calc(100vw - 32px); max-width: none; }
+  .floating-prompt__bar { width: var(--floating-prompt-max-width); max-width: min(var(--floating-prompt-max-width), calc(100vw - 32px)); }
   .floating-prompt__bar-row { padding: 10px 15px 10px 20px; }
 
   .floating-prompt__menu-toggle--mobile {
@@ -590,4 +604,5 @@
   .floating-prompt__mega-menu,
   .floating-prompt__bar-lift,
   .floating-prompt__prompt-copy { transition-duration: .01ms; animation-duration: .01ms; }
+  .floating-prompt__desktop-menu { transition-duration: .01ms; transition-delay: 0s; }
 }

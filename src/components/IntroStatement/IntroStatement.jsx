@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import useScrollReveal from '../../lib/useScrollReveal.js';
+import useScrollTextProgress from '../../lib/useScrollTextProgress.js';
 import './IntroStatement.css';
 
 export default function IntroStatement({
@@ -11,7 +11,7 @@ export default function IntroStatement({
   as: Text = 'p',
   label = 'Introduction',
 }) {
-  const revealRef = useScrollReveal();
+  const { ref: revealRef } = useScrollTextProgress();
   const leadWords = lead.trim().split(/\s+/).filter(Boolean);
   const endingWords = ending ? `${separator}${ending}`.trim().split(/\s+/).filter(Boolean) : [];
 
@@ -19,7 +19,7 @@ export default function IntroStatement({
     return words.map((word, index) => (
       <Fragment key={index}>
         {index > 0 && ' '}
-        <span className="intro-statement__word" style={{ '--word-index': index + offset }}>{word}</span>
+        <span className="intro-statement__word" data-scroll-word style={{ '--word-index': index + offset }}>{word}</span>
       </Fragment>
     ));
   }

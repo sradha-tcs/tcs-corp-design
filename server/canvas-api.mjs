@@ -47,7 +47,7 @@ export function createCanvasHandler({ env = process.env, fetchImpl = fetch } = {
     const messages = validateMessages(payload?.messages);
     if (!messages) return sendJson(response, 400, { error: 'Provide up to 16 valid messages ending with a user prompt of at most 2000 characters.' });
     const preview = createPreviewAnswer(messages);
-    if (!env.CANVAS_API_KEY) return sendJson(response, 200, preview);
+    if (!env.CANVAS_API_KEY || preview.journey) return sendJson(response, 200, preview);
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);

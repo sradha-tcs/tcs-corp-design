@@ -1,3 +1,9 @@
+@property --glow-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 :root {
   --ds-brand-accessible: #216ac3;
   --ds-brand-default: #4673db;
@@ -34,8 +40,9 @@
   --color-surface-secondary: var(--ds-controls-surface);
   --color-surface-tertiary: var(--ds-border-default);
   --color-surface-hover: var(--ds-border-default);
-  --color-surface-glass: color-mix(in srgb, var(--color-surface) 90%, transparent);
-  --color-prompt-glass: color-mix(in srgb, var(--color-surface) 68%, transparent);
+  --color-surface-hover-subtle: color-mix(in srgb, var(--color-surface-secondary) 85%, var(--color-inverse-text) 15%);
+  --color-surface-glass: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  --color-prompt-glass: color-mix(in srgb, var(--color-surface) 50%, transparent);
   --color-surface-translucent: color-mix(in srgb, var(--color-surface) 40%, transparent);
   --color-brand-subtle: #edf3fa;
   --color-error: var(--palette-error);
@@ -57,6 +64,16 @@
   --color-inverse-text: var(--ds-neutral-white);
   --color-inverse-secondary: var(--ds-neutral-secondary);
   --color-logo-filter: brightness(0);
+  --glow-blue: var(--ds-brand-default);
+  --glow-end: var(--ds-warning-default);
+  --glow-duration: 5s;
+}
+
+/* Each half-turn eases in and out, so the glow speeds up and slows twice per revolution. */
+@keyframes glow-orbit {
+  0% { --glow-angle: 0deg; animation-timing-function: cubic-bezier(.7, 0, .3, 1); }
+  50% { --glow-angle: 180deg; animation-timing-function: cubic-bezier(.7, 0, .3, 1); }
+  100% { --glow-angle: 360deg; }
 }
 
 :root[data-theme='dark'] {
@@ -64,6 +81,7 @@
   --color-surface-secondary: var(--ds-neutral-100);
   --color-surface-tertiary: var(--ds-neutral-text);
   --color-surface-hover: var(--ds-neutral-text);
+  --color-surface-hover-subtle: color-mix(in srgb, var(--color-surface) 85%, var(--color-surface-secondary) 15%);
   --color-brand-subtle: var(--ds-brand-hover);
   --color-error: var(--palette-error-light);
   --color-text: var(--ds-neutral-white);

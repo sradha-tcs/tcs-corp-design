@@ -1,0 +1,99 @@
+.banking-page { overflow: clip; background: var(--color-surface); }
+.banking-intro { padding: 200px var(--page-gutter) 120px; background: var(--color-surface-secondary); }
+.banking-intro__inner { width: min(100%, var(--content-width)); margin: 0 auto; }
+.banking-intro > .banking-intro__inner > .eyebrow { margin-bottom: 32px; }
+.banking-intro__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 24px; }
+.banking-intro h1 { margin: 0; white-space: pre-line; font: var(--type-display-weight) var(--type-display-2)/1.2 var(--type-font-family); letter-spacing: var(--type-display-2-tracking); }
+.banking-intro__row > p { margin: 12px 0 0; font-size: var(--type-body-large); line-height: var(--type-body-large-leading); }
+.banking-themes .theme-card { border-radius: 12px; }
+.banking-video { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--palette-hero); }
+.banking-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.banking-video__play { position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; display: grid; place-items: center; padding: 0; transform: translate(-50%, -50%); border: 1px solid var(--color-on-brand); border-radius: 50%; color: var(--color-on-brand); background: transparent; cursor: pointer; }
+.banking-video__play:hover { color: var(--color-text); background: var(--color-on-brand); }
+.banking-video__play:focus-visible { outline: 2px solid var(--color-on-brand); outline-offset: 4px; }
+.banking-forces { padding: 120px var(--page-gutter); background: var(--color-surface); }
+.banking-forces__inner { width: min(100%, var(--content-width)); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.banking-forces h2 { margin: 0; font: var(--type-heading-2-weight) var(--type-heading-2)/var(--type-heading-2-leading) var(--type-font-family); letter-spacing: var(--type-heading-2-tracking); }
+.banking-forces__copy { display: flex; flex-direction: column; gap: 20px; font-size: var(--type-body-large); line-height: var(--type-body-large-leading); }
+.banking-forces__copy > p { margin: 0; }
+.banking-forces__topics { margin: 0; padding: 0; list-style: none; }
+.banking-forces__topics .list-showcase__text-row { min-height: 56px; font-size: var(--type-body-large); line-height: var(--type-body-large-leading); font-weight: var(--type-weight-semibold); border-color: var(--color-border-strong); }
+.banking-forces__topics .list-showcase__icon { color: var(--color-border-strong); }
+.banking-forces__topics a:hover { color: var(--color-link); }
+.banking-insights { background: var(--color-surface); }
+.banking-insights .section-heading .ds-button { flex: 0 0 auto; }
+.banking-insights__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; gap: 24px; }
+.banking-insights__grid > * { min-width: 0; height: 453px; }
+.banking-insights__feature { aspect-ratio: 2 / 3; }
+.banking-insights__feature .theme-card__content { padding: 14px; }
+.banking-insights__feature .theme-card__copy { gap: 8px; }
+.banking-insights__feature .eyebrow { font-size: var(--type-label); }
+.banking-insights__feature h3 { font-size: var(--type-heading-4); line-height: 1.1; }
+.banking-insights__feature .theme-card__description { font-size: var(--type-body-small); line-height: var(--type-body-small-leading); }
+.banking-insights__grid .article-card__copy { min-height: 288px; padding-right: 0; }
+.banking-insights__grid .insight-card--report { height: 453px; min-height: 0; }
+.banking-insights__grid .insight-card--report .insight-card__copy { height: 100%; min-height: 0; }
+.banking-customer-stories { color: var(--color-on-brand); background: var(--ds-brand-hover); }
+.banking-customer-stories .section-heading { margin-bottom: 40px; }
+.banking-customer-stories__feature { height: auto; min-height: 0; aspect-ratio: 1440 / 700; margin-bottom: 24px; }
+.banking-customer-stories__feature .featured-insight__body { gap: 24px; }
+.banking-customer-stories__feature .featured-insight__copy h3 { max-width: 600px; }
+.banking-customer-stories__feature .featured-insight__description { max-width: 600px; }
+.banking-customer-stories__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.banking-customer-stories__stats .stat-card { min-height: 0; border-radius: 8px; }
+.banking-case-studies { background: var(--color-surface); }
+.banking-case-studies__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.banking-quote { padding: 120px var(--page-gutter); color: var(--color-on-brand); background: var(--ds-brand-hover); text-align: center; }
+.banking-quote__inner { width: min(100%, 1040px); margin: 0 auto; }
+.banking-quote__eyebrow { margin: 0 0 12px; font-size: var(--type-body-small); line-height: var(--type-body-small-leading); color: var(--color-inverse-secondary); }
+.banking-quote blockquote { max-width: 900px; margin: 0 auto 32px; color: var(--palette-blue-light); font-size: var(--type-heading-2); line-height: 1.4; font-weight: var(--type-weight-regular); }
+.banking-quote__attribution { margin: 0; font-size: var(--type-body-small); line-height: var(--type-body-small-leading); }
+.banking-segments { background: var(--color-surface); }
+.banking-segments__list { border-top: 1px solid var(--color-border); }
+.banking-segments .banking-segment { min-height: 150px; padding: 28px 10px 28px 0; align-items: center; gap: 32px; border-bottom-color: var(--color-border-strong); }
+.banking-segments .banking-segment .list-showcase__industry-name { font: var(--type-heading-4-weight) var(--type-heading-4)/var(--type-heading-4-leading) var(--type-font-family); letter-spacing: var(--type-heading-4-tracking); }
+.banking-segments .banking-segment .list-showcase__industry-description { font-size: var(--type-body); line-height: var(--type-body-leading); }
+.banking-segments .banking-segment .list-showcase__large-arrow { color: var(--color-border-strong); }
+.banking-segments .banking-segment:hover { background: var(--color-surface-hover-subtle); }
+.banking-news .four-column-slider { padding-top: 0; }
+.banking-news .four-column-slider__card .article-card__copy { min-height: 288px; }
+.banking-recognition { background: var(--color-surface); }
+.banking-recognition__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.banking-recognition .article-card__image { aspect-ratio: 300 / 160; border-radius: 8px 8px 0 0; background: var(--color-surface); }
+.banking-recognition .article-card__image img { padding: 24px; object-fit: contain; }
+.banking-recognition .article-card__copy { min-height: 96px; padding: 16px; border-radius: 0 0 8px 8px; background: var(--color-surface-secondary); }
+.banking-recognition .article-card h3 { font-size: var(--type-body-large); line-height: var(--type-body-large-leading); }
+.banking-recognition .article-card__description { font-size: var(--type-body-small); line-height: var(--type-body-small-leading); }
+
+@media (max-width: 1023px) {
+  .banking-intro { padding-top: 144px; }
+  .banking-intro__row, .banking-forces__inner { grid-template-columns: 1fr; gap: 24px; }
+  .banking-insights__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .banking-case-studies__grid, .banking-recognition__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .banking-intro { padding-top: 108px; padding-bottom: 64px; }
+  .banking-intro > .banking-intro__inner > .eyebrow { margin-bottom: 20px; }
+  .banking-intro h1 { font-size: var(--type-heading-1); line-height: var(--type-heading-1-leading); }
+  .banking-intro__row > p { margin-top: 0; font-size: var(--type-body); line-height: var(--type-body-large-leading); }
+  .banking-forces, .banking-quote { padding-top: 64px; padding-bottom: 64px; }
+  .banking-insights__grid { grid-template-columns: 1fr; }
+  .banking-insights__grid > * { height: auto; }
+  .banking-insights__feature { min-height: 480px; aspect-ratio: 2 / 3; }
+  .banking-insights__grid .insight-card--report { min-height: 420px; }
+  .banking-customer-stories__feature { min-height: 430px; aspect-ratio: auto; padding: 24px; }
+  .banking-customer-stories__stats { grid-template-columns: 1fr; }
+  .banking-customer-stories__stats .stat-card { aspect-ratio: 1.25; }
+  .banking-case-studies__grid, .banking-recognition__grid { grid-template-columns: 1fr; }
+  .banking-segments .banking-segment { min-height: 0; padding: 24px 10px 24px 0; grid-template-columns: minmax(0, 1fr) 40px; gap: 8px 16px; }
+  .banking-segments .banking-segment .list-showcase__industry-name { grid-column: 1; grid-row: 1; }
+  .banking-segments .banking-segment .list-showcase__industry-description { grid-column: 1; grid-row: 2; }
+  .banking-segments .banking-segment .list-showcase__large-arrow { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+  .banking-news .four-column-slider { padding-bottom: 64px; }
+  .banking-quote blockquote { font-size: var(--type-heading-3); line-height: var(--type-heading-3-leading); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banking-video__play { transition: none; }
+}

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Menu, Mic, Search, Square, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight, Menu, Mic, Square, X } from 'lucide-react';
 import Pill from '../Pill/Pill.jsx';
+import GlowOutline, { WIDE_HALO } from '../GlowOutline/GlowOutline.jsx';
 import { canvasHref } from '../../lib/canvasNavigation.js';
 import homepage from '../../data/homepage.json';
 import './FloatingPromptBar.css';
@@ -12,9 +13,11 @@ const TAKEOVER_BREAKPOINT = 1200;
 const MOBILE_MARGIN = 16;
 const MOBILE_BOTTOM = 24;
 const DESKTOP_BOTTOM = 44;
+const DESKTOP_MENU_TRANSITION_MS = 420;
 const PILL_HEIGHT = 53;
-const MENU_BAR_GAP = 8;
+const MENU_BAR_GAP = 28;
 const BAR_LIFT = PILL_HEIGHT + MENU_BAR_GAP;
+const FOOTER_MENU_GAP = 20;
 const FOOTER_TRIGGER_ZONE = 500;
 const EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
 
@@ -44,19 +47,24 @@ function luminanceFromColor(color) {
   return 0.299 * channels[0] / 255 + 0.587 * channels[1] / 255 + 0.114 * channels[2] / 255;
 }
 
-function sampleBackgroundIsDark() {
+function activeThemeIsDark() {
+  const theme = document.documentElement.dataset.theme;
+  if (theme === 'dark') return true;
+  if (theme === 'light') return false;
+  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
+function sampleBackgroundIsDark(rect) {
+  const themeIsDark = activeThemeIsDark();
   const width = window.innerWidth;
   const height = window.innerHeight;
-  const points = [
-    [width * 0.25, height - 160],
-    [width * 0.5, height - 160],
-    [width * 0.75, height - 160],
-    [width * 0.5, height - 300],
-    [width * 0.5, height - 80],
-  ];
+  const points = rect
+    ? [0.2, 0.5, 0.8].map(position => [rect.left + rect.width * position, rect.top + rect.height / 2])
+    : [[width * 0.25, height - 160], [width * 0.5, height - 160], [width * 0.75, height - 160], [width * 0.5, height - 300], [width * 0.5, height - 80]];
   const luminances = [];
 
   for (const [x, y] of points) {
+    const sampleCount = luminances.length;
     for (const element of document.elementsFromPoint(x, y)) {
       if (element.closest('.floating-prompt-viewport')) continue;
       let current = element;
@@ -77,17 +85,26 @@ function sampleBackgroundIsDark() {
         }
         current = current.parentElement;
       }
+      if (luminances.length > sampleCount) break;
     }
   }
 
   if (luminances.length) return luminances.reduce((sum, value) => sum + value, 0) / luminances.length < 0.5;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return themeIsDark;
 }
 
 function buildScrimGradient(dark) {
   const color = dark ? 'var(--palette-black)' : 'var(--ds-neutral-white)';
   const stops = [[0, 0], [4, 15], [14, 30], [32, 45], [55, 58], [75, 70], [90, 82], [100, 100]];
   return `linear-gradient(to bottom, ${stops.map(([opacity, position]) => `color-mix(in srgb, ${color} ${opacity}%, transparent) ${position}%`).join(', ')})`;
+}
+
+function updateBarBackground(bar, backgroundMode) {
+  if (!bar) return;
+  const isDark = backgroundMode === 'auto'
+    ? sampleBackgroundIsDark(bar.getBoundingClientRect())
+    : backgroundMode === 'dark';
+  bar.dataset.background = isDark ? 'dark' : 'light';
 }
 
 export default function FloatingPromptBar({
@@ -108,6 +125,8 @@ export default function FloatingPromptBar({
   const [promptIndex, setPromptIndex] = useState(0);
   const [isEditing, setIsEditing] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isDesktopMenuMounted, setIsDesktopMenuMounted] = useState(false);
+  const [isDesktopMenuVisible, setIsDesktopMenuVisible] = useState(false);
   const [isTakeover, setIsTakeover] = useState(() => window.innerWidth < TAKEOVER_BREAKPOINT);
   const [activeSectionLabel, setActiveSectionLabel] = useState(() => {
     const path = window.location.pathname.replace(/\/+$/, '') || '/';
@@ -119,6 +138,7 @@ export default function FloatingPromptBar({
   const barShellRef = useRef(null);
   const barLiftRef = useRef(null);
   const barRef = useRef(null);
+  const desktopMenuRef = useRef(null);
   const scrimRef = useRef(null);
   const desktopToggleRef = useRef(null);
   const mobileOpenRef = useRef(null);
@@ -138,12 +158,43 @@ export default function FloatingPromptBar({
   const mobileSection = links.find(link => link.label === mobileSectionLabel);
   const mobileCategory = mobileSection?.groups?.find(group => group.label === mobileCategoryLabel);
   const isHomePage = (window.location.pathname.replace(/\/+$/, '') || '/') === '/';
+  const viewportRef = useRef(null);
   isEditingRef.current = isEditing;
   isMenuOpenRef.current = isMenuOpen;
   isTakeoverRef.current = isTakeover;
 
   function resolveHref(href) {
     return !isHomePage && href.startsWith('#') ? `/${href}` : href;
+  }
+
+  function positionDesktopMenu() {
+    const menu = desktopMenuRef.current;
+    if (!menu) return;
+
+    if (!followingFooterRef.current || isTakeoverRef.current) {
+      menu.style.top = '';
+      menu.style.bottom = '';
+      menu.style.maxHeight = '';
+      menu.style.overflowY = '';
+      return;
+    }
+
+    const footer = footerPromptRef?.current?.closest('.footer');
+    const footerMeta = footer?.querySelector('.footer-meta');
+    const hookRect = footerPromptRef?.current?.getBoundingClientRect();
+    const barRect = barRef.current?.getBoundingClientRect();
+    if (!hookRect || !footer) return;
+
+    const menuHeight = menu.scrollHeight;
+    const menuTop = (barRect?.bottom ?? hookRect.bottom) + MENU_BAR_GAP;
+    const footerMetaTop = footerMeta?.getBoundingClientRect().top ?? window.innerHeight - DESKTOP_BOTTOM;
+    const regionBottom = Math.min(footerMetaTop, window.innerHeight - DESKTOP_BOTTOM);
+    const maxHeight = Math.max(0, regionBottom - FOOTER_MENU_GAP - menuTop);
+
+    menu.style.top = `${menuTop}px`;
+    menu.style.bottom = 'auto';
+    menu.style.maxHeight = `${maxHeight}px`;
+    menu.style.overflowY = menu.scrollHeight > maxHeight ? 'auto' : 'visible';
   }
 
   function toggleMenu() {
@@ -198,6 +249,28 @@ export default function FloatingPromptBar({
   }, [promptText, prompts.length]);
 
   useEffect(() => {
+    let frame;
+    let timeout;
+    if (isMenuOpen && !isTakeover) {
+      if (isDesktopMenuMounted) {
+        frame = window.requestAnimationFrame(() => setIsDesktopMenuVisible(true));
+      } else {
+        setIsDesktopMenuMounted(true);
+      }
+    } else if (isDesktopMenuMounted) {
+      setIsDesktopMenuVisible(false);
+      timeout = window.setTimeout(() => setIsDesktopMenuMounted(false), DESKTOP_MENU_TRANSITION_MS);
+    } else {
+      setIsDesktopMenuVisible(false);
+    }
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      if (timeout) window.clearTimeout(timeout);
+    };
+  }, [isMenuOpen, isTakeover, isDesktopMenuMounted]);
+
+  useEffect(() => {
     function updatePosition() {
       const viewportWidth = window.innerWidth;
       const viewportHeight = window.innerHeight;
@@ -221,8 +294,8 @@ export default function FloatingPromptBar({
       const widthProgress = takeover ? 0 : clamp(scrollY / WIDTH_SCROLL_ZONE);
       const scrollWidth = FULL_WIDTH - widthProgress * (FULL_WIDTH - MIN_WIDTH);
       const width = takeover
-        ? viewportWidth - MOBILE_MARGIN * 2
-        : scrollWidth + footerProgress * (FULL_WIDTH - scrollWidth);
+        ? Math.min(FULL_WIDTH, viewportWidth - MOBILE_MARGIN * 2)
+        : Math.min(FULL_WIDTH, scrollWidth + footerProgress * (FULL_WIDTH - scrollWidth));
       targetWidthRef.current = width;
 
       const bottomInset = takeover ? MOBILE_BOTTOM : DESKTOP_BOTTOM;
@@ -234,16 +307,19 @@ export default function FloatingPromptBar({
         : fixedTop;
       const followingFooter = Boolean(hookRect) && hookTop < fixedTop;
       followingFooterRef.current = followingFooter;
+      viewportRef.current?.toggleAttribute('data-following-footer', followingFooter);
       const targetTop = followingFooter ? Math.max(0, hookTop) : fixedTop;
       const translateY = targetTop - fixedTop;
       const transform = takeover ? `translateY(${translateY}px)` : `translateX(-50%) translateY(${translateY}px)`;
       if (barShellRef.current) barShellRef.current.style.transform = transform;
       footerPromptRef?.current?.toggleAttribute('data-prompt-positioned', followingFooter && hookTop >= 0);
+      positionDesktopMenu();
 
       if (barRef.current && !isEditingRef.current) {
         barRef.current.style.transition = 'none';
         barRef.current.style.width = `${width}px`;
       }
+      updateBarBackground(barRef.current, backgroundMode);
       if (scrimRef.current) {
         scrimRef.current.style.opacity = isMenuOpenRef.current && !followingFooter ? '1' : '0';
       }
@@ -274,14 +350,17 @@ export default function FloatingPromptBar({
     const bar = barRef.current;
     if (!bar) return;
     bar.style.transition = `width 0.45s ${EASE}`;
-    bar.style.width = `${isEditing ? (isTakeover ? window.innerWidth - MOBILE_MARGIN * 2 : FULL_WIDTH) : targetWidthRef.current}px`;
+    bar.style.width = `${isEditing ? Math.min(FULL_WIDTH, isTakeover ? window.innerWidth - MOBILE_MARGIN * 2 : FULL_WIDTH) : targetWidthRef.current}px`;
   }, [isEditing, isTakeover]);
 
   useEffect(() => {
     function updateAppearance() {
+      updateBarBackground(barRef.current, backgroundMode);
       if (barLiftRef.current) {
-        barLiftRef.current.style.transform = isMenuOpen && !isTakeover ? `translateY(-${BAR_LIFT}px)` : 'translateY(0px)';
+        const shouldLift = isMenuOpen && !isTakeover && !followingFooterRef.current;
+        barLiftRef.current.style.transform = shouldLift ? `translateY(-${BAR_LIFT}px)` : 'translateY(0px)';
       }
+      positionDesktopMenu();
       if (scrimRef.current) {
         if (isMenuOpen && backgroundMode === 'auto') {
           scrimRef.current.style.background = buildScrimGradient(sampleBackgroundIsDark());
@@ -295,7 +374,22 @@ export default function FloatingPromptBar({
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     updateAppearance();
     return () => observer.disconnect();
-  }, [isMenuOpen, isTakeover, backgroundMode]);
+  }, [isMenuOpen, isTakeover, backgroundMode, activeSectionLabel, hoveredCategoryLabel, isDesktopMenuMounted]);
+
+  useEffect(() => {
+    const footer = footerPromptRef?.current?.closest('.footer');
+    const footerPills = footer?.querySelector('.footer-pills');
+    if (!footer || !footerPills) return undefined;
+
+    const hideFooterPills = isMenuOpen && !isTakeover && followingFooterRef.current;
+    footer.dataset.promptMenuOpen = String(hideFooterPills);
+    footerPills.inert = hideFooterPills;
+
+    return () => {
+      footer.removeAttribute('data-prompt-menu-open');
+      footerPills.inert = false;
+    };
+  }, [isMenuOpen, isTakeover, footerPromptRef]);
 
   useEffect(() => {
     if (!isMenuOpen) return undefined;
@@ -350,13 +444,16 @@ export default function FloatingPromptBar({
   }
 
   return (
-    <div className={`floating-prompt-viewport${isTakeover ? ' floating-prompt-viewport--takeover' : ''}${isMenuOpen ? ' floating-prompt-viewport--open' : ''}`}>
+    <div ref={viewportRef} className={`floating-prompt-viewport${isTakeover ? ' floating-prompt-viewport--takeover' : ''}${isMenuOpen ? ' floating-prompt-viewport--open' : ''}`}>
       <div className="floating-prompt__scrim" ref={scrimRef} onClick={() => setIsMenuOpen(false)} />
       {protectBottom && <div className="floating-prompt__bottom-protection" aria-hidden="true" />}
-      {!isTakeover && isMenuOpen && (
+      {!isTakeover && isDesktopMenuMounted && (
         <div
-          className="floating-prompt__desktop-menu"
+          className={`floating-prompt__desktop-menu${isDesktopMenuVisible ? ' floating-prompt__desktop-menu--visible' : ''}`}
           id="floating-prompt-desktop-menu"
+          ref={desktopMenuRef}
+          aria-hidden={!isDesktopMenuVisible}
+          inert={!isDesktopMenuVisible}
           onMouseLeave={() => setHoveredCategoryLabel(null)}
         >
           {activeSection ? (
@@ -406,7 +503,7 @@ export default function FloatingPromptBar({
           ) : (
             <nav className="floating-prompt__primary-nav" aria-label="Primary navigation">
               {links.map(link => link.groups?.length ? (
-                <div className="floating-prompt__primary-item" key={link.label}>
+                <div className="filter-pill floating-prompt__primary-item" key={link.label}>
                   <a className="floating-prompt__primary-item-link" href={resolveHref(link.href)} onClick={() => setIsMenuOpen(false)}>
                     {link.label}
                   </a>
@@ -546,11 +643,12 @@ export default function FloatingPromptBar({
                   <Mic size={24} strokeWidth={2} />
                 </button>
                 <button className={`floating-prompt__submit${query.trim() || busy ? ' floating-prompt__submit--active' : ''}`} type={busy ? 'button' : 'submit'} aria-label={busy ? 'Stop response' : 'Submit question'} onClick={busy ? onStop : undefined}>
-                  {busy ? <Square size={16} fill="currentColor" /> : <Search size={20} strokeWidth={1.6} />}
+                  {busy ? <Square size={16} fill="currentColor" /> : <ArrowRight size={16} strokeWidth={1.5} />}
                 </button>
               </div>
             </div>
           </form>
+          <GlowOutline {...WIDE_HALO} />
           {!isTakeover && (
             <button
               className="floating-prompt__menu-toggle floating-prompt__menu-toggle--desktop"

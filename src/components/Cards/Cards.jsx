@@ -1,5 +1,5 @@
-import { Fragment } from 'react';
-import { Star } from 'lucide-react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+import { Play, Star } from 'lucide-react';
 import Button from '../Button/Button.jsx';
 import useScrollReveal from '../../lib/useScrollReveal.js';
 import './Cards.css';
@@ -59,10 +59,51 @@ export function ArticleCard({ item, variant = 'article', className = '', saved =
   );
 }
 
-export function FeatureCard({ item, variant = 'default', className = '', saved = false, onSave }) {
+// Video-only card that spans two carousel columns.
+export function VideoCard({ item, className = '' }) {
+  const revealRef = useScrollReveal();
+  const videoRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) video.pause();
+    }, { threshold: 0.25 });
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={revealRef} data-scroll-reveal className={`video-card ${className}`.trim()}>
+      <video
+        ref={videoRef}
+        src={item.video}
+        poster={item.image}
+        controls={playing}
+        preload="none"
+        playsInline
+        aria-label={item.title}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+      >
+        {item.captions && <track kind="captions" src={item.captions} srcLang={item.captionsLang ?? 'en'} label="Captions" default />}
+      </video>
+      {!playing && (
+        <button className="video-card__play" type="button" aria-label={`Play video: ${item.title}`} onClick={() => videoRef.current?.play().catch(() => setPlaying(false))}>
+          <Play size={28} fill="currentColor" aria-hidden="true" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+export function FeatureCard({ item, variant = 'default', className = '', saved = false, onSave, isHidden = false }) {
   const revealRef = useScrollReveal();
   return (
-    <article ref={revealRef} data-scroll-reveal className={`featured-insight feature-card feature-card--${variant} ${className}`}>
+    <article ref={revealRef} data-scroll-reveal aria-hidden={isHidden} className={`featured-insight feature-card feature-card--${variant} ${className}`}>
       <img className="featured-insight__image" src={item.image} alt={item.imageAlt ?? ''} loading="lazy" />
       {variant === 'default' && <div className="featured-insight__overlay" />}
       <div className="featured-insight__body">
@@ -114,21 +155,24 @@ export function PromoCard({ item, variant = 'theme', className = '', saved = fal
     style['--card-image-height'] = item.imagePosition?.height;
   }
 
-  const action = item.action ?? (variant === 'theme' && item.description ? 'Explore' : undefined);
+  const half = item.variant === 'half';
+  const action = half ? undefined : item.action ?? (variant === 'theme' && item.description ? 'Explore' : undefined);
+  const title = item.stat ?? item.title;
 
   return (
     <article ref={revealRef} data-scroll-reveal className={`theme-card theme-card--${item.variant ?? 'brand'} promo-card promo-card--${variant} ${className}`} style={style}>
-      {item.image && <img className="theme-card__image" src={item.image} alt="" aria-hidden="true" />}
+      {item.image && !half && <img className="theme-card__image" src={item.image} alt="" aria-hidden="true" />}
       <div className="theme-card__content">
         <div className="theme-card__copy">
           <div className="theme-card__heading">
             {item.eyebrow && <p className="eyebrow">{item.eyebrow}</p>}
-            <h3>{item.stat ?? item.title}</h3>
+            <h3>{half ? <a className="theme-card__link" href={item.actionHref ?? '/insights'}>{title}</a> : title}</h3>
           </div>
           {item.description && <p className="theme-card__description">{item.description}</p>}
         </div>
         {action && <Button href={item.actionHref ?? '/insights'} variant={actionVariant}>{action}</Button>}
       </div>
+      {half && item.image && <div className="theme-card__media"><img className="theme-card__image" src={item.image} alt="" aria-hidden="true" /></div>}
       <SaveCardButton title={item.title} saved={saved} onSave={onSave} />
     </article>
   );
@@ -149,19 +193,29 @@ export function ReportCard({ item, className = '', saved = false, onSave }) {
 
 export function StatCard({ item, className = '', saved = false, onSave }) {
   const revealRef = useScrollReveal();
+  const label = item.label ?? item.title;
   return (
     <article
       ref={revealRef}
       data-scroll-reveal
       className={`stat-card ${className}`}
-      style={{ '--stat-card-background': item.backgroundColor }}
+      style={{
+        '--stat-card-background': item.backgroundColor,
+        '--stat-card-color': item.textColor,
+        '--stat-card-description-color': item.descriptionColor,
+        '--stat-card-eyebrow-color': item.eyebrowColor,
+      }}
     >
-      <p className="stat-card__value">{item.stat}</p>
+      {item.image && <img className="stat-card__image" src={item.image} alt="" aria-hidden="true" loading="lazy" />}
+      <div className="stat-card__top">
+        {item.eyebrow && <p className="stat-card__eyebrow">{item.eyebrow}</p>}
+        <p className="stat-card__value">{item.stat}</p>
+      </div>
       <div className="stat-card__copy">
-        <h3>{item.label ?? item.title}</h3>
+        {label && <h3>{label}</h3>}
         {item.description && <p>{item.description}</p>}
       </div>
-      <SaveCardButton title={item.label ?? item.title} saved={saved} onSave={onSave} />
+      <SaveCardButton title={label || item.stat} saved={saved} onSave={onSave} />
     </article>
   );
 }
@@ -196,8 +250,8 @@ export function ThemeCard({ item, variant = 'block', className = '', saved = fal
       onSave={onSave}
       item={{
         ...item,
-        variant: variant === 'image' ? 'image' : 'brand',
-        image: variant === 'image' ? item.image : undefined,
+        variant: variant === 'image' || variant === 'half' ? variant : 'brand',
+        image: variant === 'image' || variant === 'half' ? item.image : undefined,
         action: item.action ?? 'Explore',
         actionHref: item.actionHref ?? '/insights',
       }}

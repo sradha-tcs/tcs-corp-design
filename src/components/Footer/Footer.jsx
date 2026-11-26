@@ -1,20 +1,19 @@
 import { Fragment, useEffect, useId, useRef, useState } from 'react';
 import Pill from '../Pill/Pill.jsx';
 import { canvasHref } from '../../lib/canvasNavigation.js';
+import useScrollTextProgress from '../../lib/useScrollTextProgress.js';
 import homepage from '../../data/homepage.json';
 
 export default function Footer({ footerPromptRef, rootPath = '', content = homepage.footer, className = '' }) {
   const privacyHref = content.privacyHref.startsWith('#') ? `${rootPath}${content.privacyHref}` : content.privacyHref;
   const headingRef = useRef(null);
+  const { complete: titleReady } = useScrollTextProgress(headingRef);
   const gradientId = useId();
   const [gradientWords, setGradientWords] = useState([]);
-  const [started, setStarted] = useState(false);
-  const [titleReady, setTitleReady] = useState(false);
   const [promptReady, setPromptReady] = useState(!footerPromptRef);
-  const [reducedMotion, setReducedMotion] = useState(false);
   const lines = content.title.split('\n').map(line => line.trim().split(/\s+/));
   const wordCount = lines.flat().length;
-  const pillsReady = reducedMotion || (titleReady && promptReady);
+  const pillsReady = titleReady && promptReady;
 
   useEffect(() => {
     const heading = headingRef.current;
@@ -44,32 +43,6 @@ export default function Footer({ footerPromptRef, rootPath = '', content = homep
   }, [content.title]);
 
   useEffect(() => {
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
-    function updateMotion() {
-      setReducedMotion(media.matches);
-      if (media.matches) {
-        setStarted(true);
-        setTitleReady(true);
-      }
-    }
-    updateMotion();
-    media.addEventListener('change', updateMotion);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setStarted(true);
-        observer.disconnect();
-      }
-    }, { threshold: .2 });
-    let active = true;
-    document.fonts.ready.then(() => { if (active) observer.observe(headingRef.current); });
-    return () => {
-      active = false;
-      observer.disconnect();
-      media.removeEventListener('change', updateMotion);
-    };
-  }, []);
-
-  useEffect(() => {
     const hook = footerPromptRef?.current;
     if (!hook) return undefined;
     let settleTimer;
@@ -91,7 +64,7 @@ export default function Footer({ footerPromptRef, rootPath = '', content = homep
   }, [footerPromptRef]);
 
   return (
-    <footer className={`footer ${className}`.trim()} id={content.id} data-reveal-started={started} data-pills-ready={pillsReady}>
+    <footer className={`footer ${className}`.trim()} id={content.id} data-pills-ready={pillsReady}>
       <div className="footer-glow footer-glow--blue" />
       <div className="footer-glow footer-glow--yellow" />
       <div className="footer-content">
@@ -118,9 +91,7 @@ export default function Footer({ footerPromptRef, rootPath = '', content = homep
               </linearGradient>
             </defs>
             {gradientWords.map((word, index) => (
-              <text className="footer-title__gradient-word" key={index} x={word.left} y={word.baseline} textLength={word.width} lengthAdjust="spacingAndGlyphs" fill={`url(#${gradientId})`} style={{ '--word-index': index }} onAnimationEnd={event => {
-                if (event.target === event.currentTarget && event.animationName === 'footer-word-reveal' && index === wordCount - 1) setTitleReady(true);
-              }}>{word.text}</text>
+                <text className="footer-title__gradient-word" data-scroll-word key={index} x={word.left} y={word.baseline} textLength={word.width} lengthAdjust="spacingAndGlyphs" fill={`url(#${gradientId})`} style={{ '--word-index': index }}>{word.text}</text>
             ))}
           </svg>
         </h2>

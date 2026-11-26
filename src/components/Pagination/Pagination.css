@@ -1,0 +1,19 @@
+.pagination { display: flex; justify-content: flex-end; padding-top: 16px; }
+.pagination__list { margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; list-style: none; }
+.pagination__list li { display: flex; }
+.pagination__page, .pagination__gap { width: 36px; height: 36px; display: grid; place-items: center; font: var(--type-body-small-weight, 400) var(--type-body-small)/var(--type-body-small-leading) var(--type-font-family); letter-spacing: var(--type-body-small-tracking); }
+.pagination__page { padding: 0; border: 1px solid transparent; border-radius: 4px; color: var(--color-text); background: transparent; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+.pagination__page:hover { background: var(--color-surface-hover); }
+.pagination__page[aria-current='page'] { border-color: var(--color-brand); color: var(--color-link); background: var(--color-brand-subtle); cursor: default; }
+.pagination__gap { color: var(--color-text-secondary); }
+.pagination__step { height: 36px; display: inline-flex; align-items: center; gap: 8px; padding: 0 8px; border: 0; border-radius: 4px; color: var(--color-link); background: transparent; font: var(--type-body-small-weight, 400) var(--type-body-small)/var(--type-body-small-leading) var(--type-font-family); letter-spacing: var(--type-body-small-tracking); cursor: pointer; }
+.pagination__step:hover:not(:disabled) { text-decoration: underline; }
+.pagination__step:disabled { color: color-mix(in srgb, var(--color-text) 30%, transparent); cursor: not-allowed; }
+.pagination :is(.pagination__page, .pagination__step):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .pagination { justify-content: center; }
+  .pagination__list { justify-content: center; gap: 4px; }
+  .pagination__step { width: 36px; padding: 0; justify-content: center; }
+  .pagination__step-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

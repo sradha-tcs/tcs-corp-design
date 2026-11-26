@@ -1,8 +1,24 @@
 .feature-card-carousel { background: var(--color-surface); }
 .feature-card-carousel__viewport { position: relative; }
-.feature-card-carousel__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.feature-card-carousel__track::-webkit-scrollbar { display: none; }
-.feature-card-carousel__card { width: 100%; min-width: 0; flex: 0 0 100%; scroll-snap-align: start; }
+.feature-card-carousel__track { display: grid; overflow: hidden; }
+.feature-card-carousel__track > .feature-card-carousel__card[aria-hidden='true'] {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 450ms ease, visibility 0s linear 450ms;
+}
+.feature-card-carousel__track > .feature-card-carousel__card[aria-hidden='false'] {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 450ms ease;
+}
 .feature-card-carousel .carousel-controls { height: 100%; }
 
 @media (max-width: 640px) {

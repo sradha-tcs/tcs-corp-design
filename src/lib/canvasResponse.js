@@ -1,4 +1,10 @@
 import { ARTICLE_ITEMS, BANKING_FEATURE } from '../data/content.js';
+import { NEWS_RELEASE_ITEMS } from '../data/feeds.js';
+import bankingPage from '../data/bankingPage.json' with { type: 'json' };
+import JOURNEYS from '../data/canvasJourneys.json' with { type: 'json' };
+
+const BANKING_JOURNEY = JOURNEYS['banking-capabilities'];
+const JOURNEY_FEED_IDS = new Set(BANKING_JOURNEY.rail);
 
 export const CANVAS_CONTENT = [
   ...ARTICLE_ITEMS.map(item => ({ ...item, kind: 'article' })),
@@ -18,7 +24,26 @@ export const CANVAS_CONTENT = [
     id: 'streaming-growth', kind: 'case-study', image: '/assets/case-verizon.png',
     company: 'Verizon', industry: 'Streaming', title: 'Audience growth in a stagnant streaming market',
   },
+  ...bankingPage.insights.articles.map(item => ({ ...item, kind: 'article', href: `${BANKING_JOURNEY.cardHref}#insights` })),
+  ...bankingPage.customerStory.items.map(item => ({ ...item, kind: 'case-study', href: BANKING_JOURNEY.cardHref })),
+  ...NEWS_RELEASE_ITEMS.filter(item => JOURNEY_FEED_IDS.has(item.id)).map(item => ({ ...item, kind: 'article' })),
 ];
+
+const CAPABILITY_INTENT = /capabilit|tell me about|overview|what (?:can|do|does) (?:you|tcs)|what (?:services|solutions)|how (?:do|does) (?:you|tcs) (?:help|support)/;
+
+function sentence(text) {
+  return text.replace(/\.?$/, '.');
+}
+
+function createBankingCapabilitiesAnswer() {
+  const list = items => items.map(item => `- **${item.title}.** ${sentence(item.description ?? item.summary)}`).join('\n');
+  return [
+    ...BANKING_JOURNEY.overview,
+    `### ${BANKING_JOURNEY.forcesTitle}\n\n${list(BANKING_JOURNEY.forces)}`,
+    `### ${BANKING_JOURNEY.segmentsTitle}\n\n${list(bankingPage.segments.items)}`,
+    `### ${BANKING_JOURNEY.nextStepTitle}\n\n${BANKING_JOURNEY.nextStep}`,
+  ].join('\n\n');
+}
 
 const TOPICS = {
   banking: {
@@ -70,6 +95,7 @@ export function createPreviewAnswer(messages) {
   const config = TOPICS[topic];
   const latest = prompt.toLowerCase();
   let answer;
+  let journey = null;
 
   if (/roadmap|phased|implementation plan/.test(latest)) {
     answer = `A practical roadmap for ${config.name} should connect a small, measurable pilot to a clear operating model.\n\n### A phased approach\n\n1. **Discover and prioritise.** Agree the business outcome, map the current workflow and establish a baseline for cost, quality and time.\n2. **Design the controls.** Define approved data, access permissions, human decision points and the evidence you need to retain.\n3. **Run a bounded pilot.** Test with a limited user group and representative scenarios before expanding access.\n4. **Evaluate and scale.** Compare results with the baseline, review exceptions and expand only when the controls and operating model are ready.\n\n### What to measure\n\nTrack completion time, error rates, user adoption and the quality of escalations alongside the business outcome. Keep a named owner for every stage.`;
@@ -79,6 +105,9 @@ export function createPreviewAnswer(messages) {
     answer = `For a ${config.name} initiative, treat regulatory and security requirements as design inputs, not a final sign-off.\n\n### Questions to resolve early\n\n- **Accountability:** who owns the outcome, approves deployment and reviews exceptions?\n- **Data protection:** what information is necessary, where is it processed and how are access and retention controlled?\n- **Operational resilience:** how will the service be monitored, tested, paused and recovered?\n- **Human oversight:** which decisions require approval, and can reviewers inspect the evidence?\n- **Auditability:** can you reconstruct the inputs, actions, tool calls and final decision?\n\nFor UK financial services, involve your legal, compliance and risk teams to identify the current FCA, PRA and data-protection obligations that apply to your specific use case. This preview is general guidance, not legal advice or a statement of regulatory approval.`;
   } else if (/human|oversight|accountab/.test(latest)) {
     answer = `Human oversight should be explicit in the design of a ${config.name} workflow. It is not enough to add a reviewer after an automated process is already making decisions.\n\n### Design for meaningful control\n\n- Give reviewers the original evidence, not only an AI-generated conclusion.\n- Define the decisions an agent may suggest, the actions it may take and the situations it must escalate.\n- Make it easy to reject, correct or pause a recommendation.\n- Record approvals and exceptions so teams can learn from them.\n\n### Keep responsibility clear\n\nName a business owner and an operational owner. Review both performance and failure cases regularly, and increase autonomy only when the evidence supports it.`;
+  } else if (topic === 'banking' && CAPABILITY_INTENT.test(latest)) {
+    journey = BANKING_JOURNEY;
+    answer = createBankingCapabilitiesAnswer();
   } else if (topic === 'banking') {
     answer = `Banks can adopt agentic AI responsibly by treating governance as part of the operating architecture, rather than a control added after deployment. Start with bounded use cases where agents support employees instead of making autonomous customer or financial decisions.\n\n### Five foundations for a practical approach\n\n- **Start with bounded use cases.** Prioritise document summarisation, case preparation, knowledge retrieval and workflow coordination.\n- **Keep people accountable.** Require human approval for decisions affecting customers, credit, pricing, fraud outcomes or regulatory obligations.\n- **Define explicit permissions.** Specify the data and tools each agent can access, the changes it can suggest and the situations it must escalate.\n- **Make actions traceable.** Record inputs, tool calls, decisions and hand-offs so outcomes can be explained and reviewed.\n- **Test continuously.** Monitor accuracy, bias, drift, data leakage and unexpected behaviour before and after deployment.\n\n### Where to begin\n\nAn agent-assisted complaints workflow is one possible starting point. An agent could collect relevant records, identify applicable policy and construct a case timeline, while the case handler reviews the evidence and approves the customer outcome.\n\nExpand autonomy only when monitoring, controls and accountability are proportionate to the potential impact.`;
   } else if (topic === 'cloud') {
@@ -95,5 +124,10 @@ export function createPreviewAnswer(messages) {
     answer = `A useful starting point is to connect your question to a specific business outcome. TCS capabilities span AI and data, cloud modernisation, customer experience and industry-led transformation.\n\n### Frame the opportunity\n\n- **Start with the problem:** which workflow, customer need or operational constraint matters most?\n- **Establish a baseline:** how do you measure performance today?\n- **Check readiness:** what data, skills, systems and controls are already in place?\n- **Choose a bounded next step:** test the approach before making a wider commitment.\n\nThe related content below offers examples to explore. Tell me your industry and the outcome you want to achieve, and we can narrow the discussion.\n\nThis is a local preview using a small website content catalog, not a live search of TCS systems.`;
   }
 
-  return { answer, topic, supportingIds: config.ids, refinements: config.refinements, source: 'preview' };
+  return {
+    answer, topic, source: 'preview',
+    supportingIds: journey?.rail ?? config.ids,
+    refinements: journey?.refinements ?? config.refinements,
+    ...(journey && { journey: 'banking-capabilities', railTitle: journey.railTitle }),
+  };
 }

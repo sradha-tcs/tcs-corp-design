@@ -10,6 +10,10 @@ For live generated answers, configure `.env.local` using the variables in `.env.
 
 Vite serves `/api/canvas` during development and preview. A static production build does not include that API. Run `npm run canvas:server` behind a reverse proxy for `/api/canvas`, or deploy the handler with your server platform. Add authentication, rate limiting, consent, monitoring and a production privacy/security review before exposing a credential-backed endpoint publicly.
 
+## Curated journeys
+
+`src/data/canvasJourneys.json` holds curated answers that are served even when `CANVAS_API_KEY` is set, so no provider call is made. `banking-capabilities` answers prompts such as "Tell me about your banking capabilities": overview, forces, next step and refinements come from that file, segments come from `src/data/bankingPage.json`, and `rail` lists the further-reading card ids (Banking page items or `news-releases` feed ids). Capability-style wording is matched in `src/lib/canvasResponse.js`. Other banking prompts keep the agentic AI answer.
+
 ## Adobe integration
 
 `server/canvas-api.mjs` owns the provider connection. An Adobe Brand Concierge adapter should return the same response contract: `answer` (Markdown), `source`, `supportingIds`, `refinements` and `topic`. Keep conversation state and the page independent of provider credentials and SDK details. The current UI progressively reveals completed responses; the optional model request is not token-streamed from the provider.

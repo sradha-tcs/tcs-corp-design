@@ -1,0 +1,99 @@
+.ai-adoption-page { position: relative; background: var(--color-surface); }
+.ai-adoption-brand { position: absolute; z-index: 2; top: 0; left: 0; width: 100%; height: 124px; padding: 38px var(--page-gutter); display: flex; align-items: center; justify-content: space-between; }
+.ai-adoption-brand__logo { width: 146px; height: 35px; filter: var(--color-logo-filter); }
+.ai-adoption-brand__symbol { width: 50px; height: 44px; filter: var(--color-logo-filter); }
+.ai-adoption-header { min-height: 600px; padding: 200px var(--page-gutter) 120px; background: var(--color-surface); }
+.ai-adoption-header__inner { width: min(100%, var(--content-width)); margin: 0 auto; }
+.ai-adoption-header__meta { min-height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.ai-adoption-header__tags { display: flex; align-items: center; gap: 8px; color: var(--color-text-secondary); font-size: var(--type-label); line-height: var(--type-label-leading); font-weight: var(--type-weight-medium); }
+.ai-adoption-header__separator { margin-right: 8px; color: var(--color-border-strong); }
+.ai-adoption-actions { display: flex; align-items: center; gap: 12px; }
+.ai-adoption-actions__button { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border: 0; color: var(--color-text); background: transparent; cursor: pointer; }
+.ai-adoption-actions__button:hover { color: var(--color-link); }
+.ai-adoption-actions__button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.ai-adoption-header__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 40px; margin-top: 40px; }
+.ai-adoption-header__row h1 { margin: 0; font: var(--type-weight-semibold) var(--type-display-2)/1.2 var(--type-font-family); letter-spacing: var(--type-display-2-tracking); }
+.ai-adoption-header__row > p { margin: 12px 0 0; font: var(--type-weight-regular) var(--type-body-large)/1.6 var(--type-font-family); letter-spacing: var(--type-body-tracking); }
+.ai-adoption-key-question { min-height: 585px; padding: 120px var(--page-gutter); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 64px; background: var(--color-surface); text-align: center; }
+.ai-adoption-key-question__copy { width: min(100%, 950px); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ai-adoption-key-question__copy > p { margin: 0; font-size: var(--type-body-large); line-height: var(--type-body-large-leading); font-weight: var(--type-weight-medium); }
+.ai-adoption-key-question__copy h2 { max-width: 900px; margin: 0; color: var(--color-brand); font: var(--type-weight-regular) var(--type-heading-1)/1.2 var(--type-font-family); letter-spacing: var(--type-heading-1-tracking); }
+.ai-adoption-ask { width: 174px; min-height: 48px; padding: 10px 16px; border-color: var(--color-border); border-radius: 58px; color: var(--color-text); background: var(--color-surface-secondary); backdrop-filter: blur(22px); box-shadow: 0 1px 6px color-mix(in srgb, var(--color-brand) 30%, transparent), -16px 14px 15px color-mix(in srgb, var(--color-brand) 20%, transparent); }
+.ai-adoption-ask:hover:not(:disabled):not([aria-disabled='true']) { background: var(--color-surface-hover); }
+.ai-adoption-collection { background: var(--color-surface); }
+.ai-adoption-collection .section-heading h2 { font-weight: var(--type-weight-semibold); line-height: var(--type-heading-2-leading); }
+.ai-adoption-filters { min-height: 50px; margin: -16px 0 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.ai-adoption-filters__label { flex: 0 0 68px; font-size: var(--type-body); font-weight: var(--type-weight-semibold); }
+.ai-adoption-filter { min-height: 48px; padding: 10px 24px; background: var(--color-surface-translucent); font-size: var(--type-body); }
+.ai-adoption-filter[aria-pressed='true'] { border-color: var(--color-brand); color: var(--color-link); background: var(--color-brand-subtle); }
+.ai-adoption-filters__clear { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--color-link); border-radius: 50%; color: var(--color-link); background: var(--color-surface); cursor: pointer; }
+.ai-adoption-filters__clear:disabled { opacity: .55; cursor: default; }
+.ai-adoption-filters__clear:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.ai-adoption-collection__rows { display: flex; flex-direction: column; gap: 24px; }
+.ai-adoption-collection__row { width: 100%; }
+.ai-adoption-collection__row > article { min-width: 0; }
+.ai-adoption-collection__row .article-card__copy { min-height: 288px; }
+.ai-adoption-collection__row .ai-adoption-card--stat .stat-card__value { font-size: 64px; line-height: var(--type-statistic-leading); }
+.ai-adoption-collection__row .ai-adoption-card--stat .stat-card__copy > p { font-size: var(--type-body-large); line-height: 1.6; }
+.ai-adoption-collection__row .ai-adoption-card--report h3 { color: var(--color-text); }
+.ai-adoption-feature.featured-insight.feature-card--editorial { min-height: 0; height: auto; aspect-ratio: 1440 / 700; margin: 0; padding: 40px; border-radius: 16px; }
+.ai-adoption-feature.featured-insight.feature-card--editorial h3 { font-size: var(--type-heading-2); line-height: var(--type-heading-2-leading); }
+.ai-adoption-feature .author span { color: var(--color-text-secondary); }
+.ai-adoption-collection__empty { margin: 0; padding: 48px 0; color: var(--color-text-secondary); text-align: center; }
+.ai-adoption-capabilities { background: var(--color-surface); }
+.ai-adoption-capabilities__list { display: flex; flex-direction: column; }
+.ai-adoption-capabilities .ai-adoption-capability { min-height: 184px; padding: 40px 10px 20px 0; gap: 40px; }
+.ai-adoption-capabilities .ai-adoption-capability:first-child { min-height: 212px; }
+.ai-adoption-capabilities .ai-adoption-capability .list-showcase__industry-name { font: var(--type-heading-3-weight) var(--type-heading-3)/var(--type-heading-3-leading) var(--type-font-family); letter-spacing: var(--type-heading-3-tracking); }
+.ai-adoption-capabilities .ai-adoption-capability .list-showcase__industry-description { opacity: .85; }
+.ai-adoption-capabilities .ai-adoption-capability .list-showcase__large-arrow { margin-top: 2px; color: var(--color-border-strong); }
+.ai-adoption-capabilities .ai-adoption-capability:hover .list-showcase__industry-name,
+.ai-adoption-capabilities .ai-adoption-capability:hover .list-showcase__large-arrow { color: var(--color-link); }
+.ai-adoption-related .carousel-controls { display: none; }
+.ai-adoption-related .four-column-slider { padding-top: var(--collection-section-block-padding); }
+.ai-adoption-related .four-column-slider__track { align-items: start; }
+.ai-adoption-related__stat { aspect-ratio: 2 / 3; }
+
+@media (max-width: 1199px) {
+  .ai-adoption-header { min-height: 0; padding-top: 160px; }
+  .ai-adoption-header__row { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .ai-adoption-header__row h1 { max-width: 720px; }
+}
+
+@media (max-width: 1023px) {
+  .ai-adoption-capabilities .ai-adoption-capability { grid-template-columns: minmax(0, 1fr) 40px; gap: 12px 24px; }
+  .ai-adoption-capabilities .ai-adoption-capability .list-showcase__industry-name { grid-column: 1; grid-row: 1; }
+  .ai-adoption-capabilities .ai-adoption-capability .list-showcase__industry-description { grid-column: 1; grid-row: 2; }
+  .ai-adoption-capabilities .ai-adoption-capability .list-showcase__large-arrow { grid-column: 2; grid-row: 1 / span 2; justify-self: end; }
+}
+
+@media (max-width: 640px) {
+  .ai-adoption-brand { height: 88px; padding: 24px var(--page-gutter); justify-content: flex-start; gap: 12px; }
+  .ai-adoption-brand__logo { width: 104px; height: 25px; }
+  .ai-adoption-brand__symbol { width: 36px; height: 32px; }
+  .ai-adoption-header { padding: 120px var(--page-gutter) 64px; }
+  .ai-adoption-header__meta { align-items: flex-start; }
+  .ai-adoption-header__actions { gap: 4px; }
+  .ai-adoption-actions__button { width: 36px; height: 36px; }
+  .ai-adoption-header__row { gap: 16px; margin-top: 28px; }
+  .ai-adoption-header__row h1 { font-size: var(--type-heading-1); line-height: var(--type-heading-1-leading); }
+  .ai-adoption-header__row > p { margin-top: 0; font-size: var(--type-body); line-height: 1.6; }
+  .ai-adoption-key-question { min-height: 0; padding: 64px var(--page-gutter); gap: 40px; }
+  .ai-adoption-key-question__copy h2 { font-size: var(--type-heading-3); line-height: var(--type-heading-3-leading); }
+  .ai-adoption-collection .section-heading { align-items: flex-start; }
+  .ai-adoption-collection .section-heading h2 { font-size: var(--type-heading-3); line-height: var(--type-heading-3-leading); }
+  .ai-adoption-filters { margin: 0 0 32px; gap: 8px; }
+  .ai-adoption-filters__label { flex-basis: 100%; }
+  .ai-adoption-filter { min-height: 44px; padding: 8px 14px; font-size: var(--type-body-small); }
+  .ai-adoption-feature.featured-insight.feature-card--editorial { min-height: 480px; aspect-ratio: auto; padding: 24px; }
+  .ai-adoption-feature.featured-insight.feature-card--editorial h3 { font-size: var(--type-heading-3); line-height: var(--type-heading-3-leading); }
+  .ai-adoption-capabilities .ai-adoption-capability { min-height: 0; padding: 24px 10px 24px 0; gap: 8px 16px; }
+  .ai-adoption-capabilities .ai-adoption-capability:first-child { min-height: 0; }
+  .ai-adoption-capabilities .ai-adoption-capability .list-showcase__industry-name { font-size: var(--type-heading-4); line-height: var(--type-heading-4-leading); }
+  .ai-adoption-capabilities .ai-adoption-capability .list-showcase__industry-description { font-size: var(--type-body); line-height: var(--type-body-leading); }
+  .ai-adoption-related .four-column-slider { padding-bottom: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ai-adoption-actions__button { transition: none; }
+}

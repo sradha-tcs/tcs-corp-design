@@ -28,6 +28,19 @@
 .filter-pill__label { display: block; }
 .filter-pill__chevron { flex: 0 0 auto; }
 
+/* Hover/focus glow: the GlowOutline halo is only shown on canvas and footer pills. */
+.filter-pill > .glow-outline { display: none; }
+:is(.canvas-page, .footer) .filter-pill { position: relative; overflow: visible; }
+:is(.canvas-page, .footer) .filter-pill > .glow-outline { display: block; }
+/* Pre-roll past the eased start so the glow is already moving while it fades in. */
+:is(.canvas-page, .footer) .filter-pill > .glow-outline .glow-outline__run { animation-delay: -.8s; }
+:is(.canvas-page, .footer) .filter-pill:is(:hover, :focus-visible):not(:disabled) { 
+  background: color-mix(in srgb, var(--color-surface) 40%, transparent);
+}
+:is(.canvas-page, .footer) .filter-pill:is(:hover, :focus-visible):not(:disabled) > .glow-outline { opacity: 1; }
+:is(.canvas-page, .footer) .filter-pill:is(:hover, :focus-visible):not(:disabled) > .glow-outline .glow-outline__run { animation-play-state: running; }
+
 @media (max-width: 640px) {
   .filter-pill { min-height: 44px; padding: 10px 20px; font-size: var(--type-body-small); }
 }
+

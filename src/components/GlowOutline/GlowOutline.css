@@ -1,0 +1,56 @@
+.glow-outline {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .35s ease;
+}
+
+.glow-outline[data-active='true'] { opacity: 1; }
+
+.glow-outline__run {
+  fill: none;
+  animation-name: var(--glow-anim);
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.glow-outline[data-active='true'] .glow-outline__run { animation-play-state: running; }
+
+/* Offsets are percent of the perimeter; each eased segment makes the colour accelerate then slow. */
+@keyframes glow-run-1 {
+  0% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.75, 0, .25, 1); }
+  100% { stroke-dashoffset: -100; }
+}
+
+@keyframes glow-run-2 {
+  0% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.7, 0, .3, 1); }
+  50% { stroke-dashoffset: -50; animation-timing-function: cubic-bezier(.7, 0, .3, 1); }
+  100% { stroke-dashoffset: -100; }
+}
+
+@keyframes glow-run-2-soft {
+  0% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  50% { stroke-dashoffset: -50; animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  100% { stroke-dashoffset: -100; }
+}
+
+@keyframes glow-run-2-strong {
+  0% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.9, 0, .1, 1); }
+  50% { stroke-dashoffset: -50; animation-timing-function: cubic-bezier(.9, 0, .1, 1); }
+  100% { stroke-dashoffset: -100; }
+}
+
+@keyframes glow-run-4 {
+  0% { stroke-dashoffset: 0; animation-timing-function: cubic-bezier(.7, 0, .3, 1); }
+  25% { stroke-dashoffset: -25; animation-timing-function: cubic-bezier(.7, 0, .3, 1); }
+  50% { stroke-dashoffset: -50; animation-timing-function: cubic-bezier(.7, 0, .3, 1); }
+  75% { stroke-dashoffset: -75; animation-timing-function: cubic-bezier(.7, 0, .3, 1); }
+  100% { stroke-dashoffset: -100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow-outline { transition-duration: .01ms; }
+  .glow-outline__run { animation: none; }
+}

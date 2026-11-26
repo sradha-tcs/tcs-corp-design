@@ -49,6 +49,16 @@ describe('canvas API', () => {
     });
   });
 
+  it('serves the curated banking journey without calling the provider', async () => {
+    await withApi({ env: { CANVAS_API_KEY: 'test-secret' }, fetchImpl: async () => { throw new Error('provider must not be called'); } }, async base => {
+      const response = await fetch(base, { method: 'POST', body: JSON.stringify({ messages: [{ role: 'user', content: 'Tell me about your banking capabilities' }] }) });
+      const body = await response.json();
+      assert.equal(response.status, 200);
+      assert.equal(body.source, 'preview');
+      assert.equal(body.journey, 'banking-capabilities');
+    });
+  });
+
   it('validates requests and reports provider failure without leaking its response', async () => {
     await withApi({ env: { CANVAS_API_KEY: 'test-secret' }, fetchImpl: async () => new Response('private provider details', { status: 401 }) }, async base => {
       assert.equal((await fetch(base)).status, 405);

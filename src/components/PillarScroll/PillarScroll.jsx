@@ -16,10 +16,12 @@ export default function PillarScroll({ items, id = 'infrastructure-to-intelligen
 
   useEffect(() => {
     const section = sectionRef.current;
+    if (!section || !viewportRef.current) return undefined;
     const media = window.matchMedia(LINEAR_QUERY);
     let frame;
     let disposed = false;
     function alignCapabilities() {
+      if (disposed) return;
       if (media.matches) {
         section.style.removeProperty('--pillar-capabilities-height');
         section.style.removeProperty('--pillar-description-height');
@@ -37,15 +39,18 @@ export default function PillarScroll({ items, id = 'infrastructure-to-intelligen
       if (section.style.getPropertyValue('--pillar-capabilities-height') !== value) section.style.setProperty('--pillar-capabilities-height', value);
     }
     function update() {
-      if (media.matches) return;
-      const range = section.offsetHeight - viewportRef.current.offsetHeight;
+      const viewport = viewportRef.current;
+      if (disposed || media.matches || !viewport) return;
+      const range = section.offsetHeight - viewport.offsetHeight;
       setActiveIndex(getPillarIndex(-section.getBoundingClientRect().top, range, items.length));
     }
     function scheduleUpdate() {
+      if (disposed) return;
       window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(update);
     }
     function updateMode() {
+      if (disposed) return;
       setLinear(media.matches);
       scheduleUpdate();
     }
@@ -76,8 +81,10 @@ export default function PillarScroll({ items, id = 'infrastructure-to-intelligen
 
   function navigate(index) {
     const section = sectionRef.current;
+    const viewport = viewportRef.current;
+    if (!section || !viewport) return;
     const top = section.getBoundingClientRect().top + window.scrollY;
-    const range = section.offsetHeight - viewportRef.current.offsetHeight;
+    const range = section.offsetHeight - viewport.offsetHeight;
     window.scrollTo({ top: top + getPillarOffset(index, range, items.length), behavior: 'smooth' });
   }
 

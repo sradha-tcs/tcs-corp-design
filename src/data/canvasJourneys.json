@@ -1,0 +1,48 @@
+{
+  "banking-capabilities": {
+    "overview": [
+      "Banking is moving beyond banks. As banking services become embedded in other sectors, firms are building cross-industry ecosystems and creating value at every stage of the customer journey. TCS supports that shift across consumer, commercial, lending and payments businesses.",
+      "Competitive advantage used to come from scale, distribution and operational efficiency. It now depends on using data, automating decisions and delivering intelligent experiences across every interaction."
+    ],
+    "forcesTitle": "Forces shaping banking",
+    "forces": [
+      {
+        "title": "Customer experience and growth",
+        "summary": "Using data and AI to make banking more intuitive, personalised and inclusive."
+      },
+      {
+        "title": "Payments and real-time finance",
+        "summary": "Supporting instant payments and the ecosystems that grow around them."
+      },
+      {
+        "title": "Risk, trust and resilience",
+        "summary": "Strengthening risk management, regulatory readiness, cybersecurity and operational resilience."
+      },
+      {
+        "title": "Core and cloud modernisation",
+        "summary": "Moving from ageing platforms to cloud-native, AI-ready foundations, including the TCS BaNCS™ banking platform."
+      }
+    ],
+    "segmentsTitle": "Segments we serve",
+    "nextStepTitle": "Where to start",
+    "nextStep": "Choose one segment and one force, for example lending and core modernisation, then agree the outcome you want to measure. This summary draws on TCS website content and does not describe a specific engagement. Choose a follow-up below, or tell me your priorities and we can narrow the discussion.",
+    "refinements": [
+      "How can we adopt agentic AI in retail banking?",
+      "Show me the lowest risk use cases",
+      "Focus on UK regulation",
+      "Create a phased roadmap"
+    ],
+    "railTitle": "Further reading",
+    "cardHref": "/banking-financial-services",
+    "rail": [
+      "banking-modernisation",
+      "banking-case-natwest",
+      "banking-insight-ai-trust",
+      "news-release-who-we-are-newsroom-press-release-mystate-limited-selects-tcs-bancs-transform-core-banking-operations",
+      "banking-case-citi",
+      "banking-insight-ima",
+      "news-release-who-we-are-newsroom-press-release-tcs-bancs-for-treasury-marks-its-entry-into-sri-lanka-with-indian-bank",
+      "banking-insight-cyber"
+    ]
+  }
+}

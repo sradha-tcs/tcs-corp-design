@@ -1,0 +1,325 @@
+{
+  "hero": {
+    "title": "Banking"
+  },
+  "intro": {
+    "label": "Industry",
+    "title": "Banking &\nFinancial Services",
+    "description": "Banking is moving beyond banks. As banking services become embedded in other sectors, firms are pushing their traditional boundaries to build cross-industry ecosystems and create value at every stage of the customer journey. This boundaryless model, supported by the right intelligence, helps create innovative offerings and experiences. And a humane approach to banking based on inclusivity and sustainability drives holistic growth."
+  },
+  "themes": [
+    {
+      "eyebrow": "AI adoption",
+      "title": "A five-point framework for BFSI CxOs to drive value-driven, risk-aware, AI adoption",
+      "backgroundColor": "var(--palette-blue-muted)",
+      "labelColor": "var(--ds-neutral-secondary)",
+      "headingColor": "var(--ds-neutral-white)",
+      "bodyColor": "var(--ds-neutral-white)",
+      "action": ""
+    },
+    {
+      "eyebrow": "Risk & compliance",
+      "title": "FRTB IMA compliance demands a phased roadmap",
+      "backgroundColor": "var(--palette-blue-muted)",
+      "labelColor": "var(--ds-neutral-secondary)",
+      "headingColor": "var(--ds-neutral-white)",
+      "bodyColor": "var(--ds-neutral-white)",
+      "action": ""
+    },
+    {
+      "eyebrow": "Cloud & data",
+      "title": "GenBI shifts BFSI from retrospective reporting to real-time, autonomous intelligence",
+      "backgroundColor": "var(--palette-blue-muted)",
+      "labelColor": "var(--ds-neutral-secondary)",
+      "headingColor": "var(--ds-neutral-white)",
+      "bodyColor": "var(--ds-neutral-white)",
+      "action": ""
+    },
+    {
+      "eyebrow": "Business process",
+      "title": "AI agents can go a long way in guarding the BFSI back-office by keeping PII safe",
+      "backgroundColor": "var(--palette-blue-muted)",
+      "labelColor": "var(--ds-neutral-secondary)",
+      "headingColor": "var(--ds-neutral-white)",
+      "bodyColor": "var(--ds-neutral-white)",
+      "action": ""
+    }
+  ],
+  "forces": {
+    "title": "The forces driving growth",
+    "opening": "The foundations of banking are being rewritten. For decades, competitive advantage was built on scale, distribution and operational efficiency. Today, it is increasingly defined by the ability to harness data, automate decision-making and deliver intelligent experiences across every interaction.",
+    "topics": [
+      "Customer experience and growth",
+      "Payments & realtime finance",
+      "Risk, trust and resilience",
+      "Core and cloud modernisation"
+    ],
+    "closing": "The future bank is not simply digital. It is adaptive. It learns from customer behaviour, responds to market signals in real time and continuously improves how it operates. Achieving this vision requires more than new technology. It demands modern platforms, resilient operating models, trusted governance and intelligence embedded across the enterprise."
+  },
+  "insights": {
+    "title": "Insights & Thought Leadership",
+    "featured": {
+      "eyebrow": "AI adoption",
+      "title": "Beyond transactions - towards the agentic bank",
+      "description": "Discover how AI transforms banking operations, customer relationships and everyday interactions.",
+      "backgroundColor": "var(--palette-blue-muted)",
+      "labelColor": "var(--ds-neutral-secondary)",
+      "headingColor": "var(--ds-neutral-white)",
+      "bodyColor": "var(--ds-neutral-white)",
+      "action": ""
+    },
+    "articles": [
+      {
+        "id": "banking-insight-ima",
+        "image": "/assets/banking/insight-ima-challenge.webp",
+        "imageAlt": "A payment card",
+        "category": "IMA",
+        "readTime": "8m",
+        "title": "Inside the IMA challenge: Advancing internal models for market risk"
+      },
+      {
+        "id": "banking-insight-ai-trust",
+        "image": "/assets/banking/insight-ai-finance.webp",
+        "imageAlt": "A person with a laptop by the sea",
+        "category": "AI",
+        "readTime": "6m",
+        "title": "As AI commoditizes financial services, human empathy, judgement and trust become the new differentiators"
+      },
+      {
+        "id": "banking-insight-cyber",
+        "image": "/assets/banking/insight-genbi-cloud.webp",
+        "imageAlt": "A blue cloud technology graphic",
+        "category": "Cybersecurity",
+        "readTime": "7m",
+        "title": "To build a future-proof cybersecurity strategy, BFSI firms must explore AI along with post-quantum cryptography"
+      },
+      {
+        "id": "banking-insight-risk",
+        "image": "/assets/banking/insight-risk-walkway.webp",
+        "imageAlt": "People walking through a modern building",
+        "category": "Risk",
+        "readTime": "16m",
+        "title": "Quantitative risk management: Bridging advanced models and business decision"
+      },
+      {
+        "id": "banking-insight-frtb",
+        "image": "/assets/banking/insight-frtb-data-center.webp",
+        "imageAlt": "A modern data centre",
+        "category": "FRTB",
+        "readTime": "4m",
+        "title": "A thorough cost-benefit analysis, a phased adoption plan - and FRTB compliance becomes a strategic edge"
+      },
+      {
+        "id": "banking-insight-markets",
+        "image": "/assets/banking/insight-market-analytics.webp",
+        "imageAlt": "A banking professional working at a computer",
+        "category": "Markets",
+        "readTime": "8m",
+        "title": "Navigating market volatility with smarter risk analytics and quantitative insights"
+      }
+    ],
+    "report": {
+      "eyebrow": "White paper",
+      "title": "Real world impact with TCS Wisdom AI",
+      "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters",
+      "image": "/assets/banking/insight-report-texture.webp",
+      "action": "Download",
+      "actionHref": "/insights"
+    }
+  },
+  "customerStory": {
+    "title": "Customer Stories",
+    "featured": {
+      "image": "/assets/banking/customer-story-nationwide.webp",
+      "imageAlt": "Mobile banking experience",
+      "metadata": ["Nationwide"],
+      "title": "Nationwide building society enhances customer trust",
+      "description": "When one of UK’s largest building societies was faced with an unprecedented crisis, it turned to TCS.",
+      "action": "Read story",
+      "actionHref": "/insights",
+      "actionVariant": "outline"
+    },
+    "statistics": [
+      {
+        "stat": "£3.2m",
+        "label": "Savings",
+        "description": "Infra and income savings across the duration of the engagement",
+        "backgroundColor": "var(--palette-blue-deep)"
+      },
+      {
+        "stat": "£300k",
+        "label": "Cost reduction",
+        "description": "Annual reduction in communication costs across the engagement",
+        "backgroundColor": "var(--palette-blue-deep)"
+      },
+      {
+        "stat": "3.6Bn",
+        "label": "Records modernised",
+        "description": "As part of our commitment to modernisation",
+        "backgroundColor": "var(--palette-blue-deep)"
+      }
+    ],
+    "items": [
+      {
+        "id": "banking-case-natwest",
+        "image": "/assets/banking/banking-natwest.webp",
+        "imageAlt": "NatWest mobile banking experience",
+        "company": "Natwest",
+        "industry": "App",
+        "title": "Create a market-leading tool to help customers plan their ideal retirement and understand how to achieve it"
+      },
+      {
+        "id": "banking-case-huntington",
+        "image": "/assets/case-huntington.png",
+        "imageAlt": "A customer banking campaign",
+        "company": "Huntington",
+        "industry": "Digital banking",
+        "title": "Transforming digital acquisition through a high-performing landing page experience"
+      },
+      {
+        "id": "banking-case-citi",
+        "image": "/assets/banking/banking-citi.webp",
+        "imageAlt": "Lloyds digital trading experience",
+        "company": "Citi",
+        "industry": "Customer experience",
+        "title": "Define a best-in-class customer trading experience"
+      }
+    ]
+  },
+  "quote": {
+    "eyebrow": "Partnering with banks to shape the future of finance",
+    "text": "TCS has been our strategic partner for over two decades. They are a very important part of our fabric. And we really respect and value the partnership.",
+    "attribution": "Suresh Vishwanathan - CEO Nationwide"
+  },
+  "segments": {
+    "title": "Segments we serve",
+    "items": [
+      {
+        "title": "Consumer banking",
+        "description": "Harnessing data and technology ecosystems to power intuitive, instant, and hyper-personalised banking"
+      },
+      {
+        "title": "Commercial banking",
+        "description": "Providing advisory, transformation, and technology services across the commercial banking value chain"
+      },
+      {
+        "title": "Lending & Mortgages",
+        "description": "Transforming the lending value chain with cloud-native, AI-led systems"
+      },
+      {
+        "title": "Payments",
+        "description": "Partnering with stakeholders across the payments ecosystem to fuel innovation and drive sustainable growth"
+      }
+    ]
+  },
+  "industryNews": [
+    {
+      "image": "/assets/banking/industry-news-cloud.webp",
+      "imageAlt": "A blue cloud technology graphic",
+      "category": "AI",
+      "readTime": "4m",
+      "title": "TCS to Accelerate AI-Led Technology Transformation for Germany’s Aareal Bank",
+      "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting."
+    },
+    {
+      "image": "/assets/banking/industry-news-baekert.webp",
+      "imageAlt": "A manufacturing specialist at work",
+      "category": "Baekert",
+      "readTime": "14m",
+      "title": "TCS Partners with Google Cloud to Accelerate AI-Driven Innovation in the Financial Services",
+      "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters."
+    },
+    {
+      "image": "/assets/banking/industry-news-europe.webp",
+      "imageAlt": "A professional working by the sea",
+      "category": "Operations",
+      "readTime": "4m",
+      "title": "Council of Europe Development Bank Partners with TCS to Transform Reconciliation Processes",
+      "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting."
+    },
+    {
+      "image": "/assets/banking/industry-news-banking.webp",
+      "imageAlt": "Terraced green fields",
+      "category": "CPG",
+      "readTime": "14m",
+      "title": "MyState Limited selects TCS BaNCS™ to transform core banking operations",
+      "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting."
+    }
+  ],
+  "events": [
+    {
+      "id": "flairs-banking-agenda",
+      "category": "Events",
+      "label": "North America",
+      "title": "TCS at FLAIRS, discussing The New Banking Agenda: A Human Touch in the Age of Technology",
+      "href": "https://www.tcs.com/who-we-are/events/tcs-at-flairs-2026"
+    },
+    {
+      "id": "tcs-risk-live",
+      "category": "Events",
+      "label": "North America",
+      "title": "TCS Risk Live: Building resilient banks through intelligent risk management and digital transformation",
+      "href": "https://www.tcs.com/who-we-are/events"
+    },
+    {
+      "id": "banking-innovation-forum",
+      "category": "Events",
+      "label": "India",
+      "title": "TCS Banking innovation forum: Exploring the future of digital banking",
+      "href": "https://www.tcs.com/who-we-are/events"
+    }
+  ],
+  "recognition": [
+    {
+      "image": "/assets/banking/award-third-eye.webp",
+      "imageAlt": "ThirdEye logo",
+      "title": "Third Eye",
+      "description": "TCS recognised as a leader in payments business process"
+    },
+    {
+      "image": "/assets/banking/award-chartis.webp",
+      "imageAlt": "Chartis RiskTech100 2025 logo",
+      "title": "Chartis",
+      "description": "TCS wins across AI risk analytics and reporting"
+    },
+    {
+      "image": "/assets/banking/award-stevie.webp",
+      "imageAlt": "The Stevie Awards logo",
+      "title": "Stevie Awards",
+      "description": "TCS wins 13 awards for agentic AI based solutions"
+    }
+  ],
+  "footer": {
+    "id": "contact",
+    "title": "What’s your next\nambition?",
+    "quickLinks": [
+      [
+        {
+          "label": "Core modernisation",
+          "prompt": "How can TCS help modernise banking core platforms?"
+        },
+        {
+          "label": "Transform operations",
+          "prompt": "How can TCS transform banking operations?"
+        },
+        {
+          "label": "Improve customer experience",
+          "prompt": "How can TCS improve banking customer experience?"
+        }
+      ],
+      [
+        {
+          "label": "Manage risk",
+          "prompt": "How can TCS help banks manage risk?"
+        },
+        {
+          "label": "Strengthen resilience",
+          "prompt": "How can TCS strengthen banking resilience?"
+        }
+      ]
+    ],
+    "copyright": "© Tata Consultancy Services 2027",
+    "privacyLabel": "Privacy & Terms",
+    "privacyHref": "/"
+  }
+}

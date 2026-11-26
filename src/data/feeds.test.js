@@ -15,13 +15,20 @@ describe('saved TCS content feeds', () => {
     assert.equal(new Set(records.map(item => item.id)).size, 50);
     assert.equal(new Set(records.map(item => item.type)).size, 5);
     for (const item of records) {
-      assert.deepEqual(toArticleCard(item).metadata, [item.category, contentDate(item)]);
+      const metadata = toArticleCard(item).metadata;
+      assert.equal(metadata[0], item.category);
+      assert.doesNotMatch(metadata[1], /^Updated /);
       assert.equal(item.action, undefined);
       assert.equal(item.actionHref, undefined);
     }
   });
 
-  it('labels non-publication dates as updates', () => {
+  it('omits the update label from article card metadata', () => {
+    const item = { category: 'Perspective', recencyDate: '2026-11-05T00:00:00.000Z', recencySource: 'sitemap' };
+    assert.deepEqual(toArticleCard(item).metadata, ['Perspective', '05 Nov 2026']);
+  });
+
+  it('labels non-publication dates outside article metadata', () => {
     assert.equal(contentDate({ recencyDate: '2026-11-05T00:00:00.000Z', recencySource: 'published' }), '05 Nov 2026');
     assert.equal(contentDate({ recencyDate: '2026-11-05T00:00:00.000Z', recencySource: 'sitemap' }), 'Updated 05 Nov 2026');
   });

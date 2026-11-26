@@ -15,7 +15,7 @@ The homepage's editorial layout, hero, featured story, section headings and navi
 | `footer` | Heading, quick-link groups, canvas prompts, copyright and privacy link |
 | `navigation` | Floating prompt suggestions and navigation pills |
 
-The shared footer and navigation use these JSON defaults across the website. The reusable theme row and three-column slider also use the JSON as their default content, including their Components-page examples. The Insights-page grid and canvas answer content remain in `src/data/content.js`; editing homepage articles does not change those separate collections.
+The shared footer and navigation use these JSON defaults across the website. The reusable theme row and three-column slider also use the JSON as their default content, including their Components-page examples. The Insights-page rails and filtered grid use the feeds above; canvas answer content and the card catalog examples remain in `src/data/content.js`. Editing homepage articles does not change those separate collections.
 
 ## Refreshed TCS content feeds
 
@@ -54,6 +54,17 @@ To activate it, commit/push this project and workflow to a GitHub repository's d
 
 ## Cards and media
 
+### Content grids
+
+Two grid presentations read the Perspectives, Research and Blogs feeds, so they follow `npm run content:refresh` after a rebuild. Both use four columns on desktop and one below 1024px. Logic lives in `src/lib/contentGrid.js`; the slot list lives in `src/data/contentGrid.js`.
+
+- **Curated grid** (`CuratedGrid`) has no filters or pagination. Edit `CURATED_GRID_SLOTS`: each slot names a feed and a recency `rank` (0 is the newest), so it keeps working when a refresh replaces item ids. Use 8 to 12 slots, which is two or three full rows. A slot with `layout: 'full'` is a full-width feature card, counts as four slots and must start a row. Repeated items, a full-width card mid-row and a trailing partial row are dropped, and the grid is hidden if fewer than two full rows remain.
+- **Filtered grid** (`FilteredGrid`) merges the three feeds newest first, with Perspectives, Research and Blogs filters (click an active filter to clear it). It shows at most 36 items, 12 per page, with numbered pagination that is hidden when there is one page.
+
+The filtered grid keeps its state in the URL: `?type=research&page=2`. All and page 1 are omitted, other query parameters and the hash are preserved, invalid values fall back to the defaults, and Back and Forward step through filter and page changes. One filtered grid per page owns `type` and `page`.
+
+Run the grid checks with `node --test src/lib/contentGrid.test.js`.
+
 Add, remove or reorder entries in an `items` array. Use unique titles within each section. The case-study carousel duplicates its source items automatically, so edit each card only once. Grid column counts, animation and card appearance remain controlled by components and CSS.
 
 Theme cards become image cards when `image` is present; omit it for a solid-colour card. `action` and `actionHref` override its default Explore action. Keep labels and overlines in sentence case, preserving names and acronyms.
@@ -72,7 +83,7 @@ Card text uses shared typography tokens with discrete viewport and container-wid
 - Keep single-value statistic text short enough to fit on one line; the statistic size follows the responsive type tokens.
 - History timeline cards and article/case-study cards wrap and grow within their scrolling layouts.
 
-Article, case-study, feature, report, news, and Canvas copy is not limited to a fixed card aspect ratio. Let those layouts wrap or grow naturally.
+Article, case-study, feature, report, news, and Canvas copy is not limited to a fixed card aspect ratio. Let those layouts wrap or grow naturally. The exception is article cards in the four-column slider and the content grids, which show at most three lines of title and three lines of description at a fixed card height; keep titles and descriptions meaningful in their first three lines.
 
 ## Colours and themes
 

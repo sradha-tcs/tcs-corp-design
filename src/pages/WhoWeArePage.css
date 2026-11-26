@@ -52,7 +52,7 @@
 .who-we-are__values-grid { display: flex; gap: var(--collection-section-item-gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .who-we-are__values-grid::-webkit-scrollbar { display: none; }
 .who-we-are__value-card { flex: 0 0 calc((100% - 2 * var(--collection-section-item-gap)) / 3); min-width: 0; min-height: 0; aspect-ratio: 1 / 1; border-radius: 8px; color: var(--color-on-brand); background: var(--ds-brand-default); scroll-snap-align: start; }
-.who-we-are__value-card .theme-card__content { height: 100%; min-height: 0; padding: 24px; }
+.who-we-are__value-card .theme-card__content { height: 100%; min-height: 0; padding: 16px; }
 .who-we-are__value-card h3, .who-we-are__value-card .theme-card__description { color: var(--color-on-brand); }
 .who-we-are__value-card h3 { font-size: var(--type-heading-2); line-height: var(--type-heading-2-leading); }
 .who-we-are__value-card .theme-card__description { opacity: 1; }

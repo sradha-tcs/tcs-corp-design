@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import Button from '../Button/Button.jsx';
-import { ArticleCard } from '../Cards/Cards.jsx';
+import { ArticleCard, VideoCard } from '../Cards/Cards.jsx';
 import CarouselNavigation, { useCarouselNavigation } from '../CarouselNavigation/CarouselNavigation.jsx';
 import homepage from '../../data/homepage.json';
 
@@ -49,9 +49,9 @@ export default function ThreeColumnSlider({
         </div>
         <div className="case-carousel" ref={carouselRef}>
           <div className="case-track" ref={trackRef}>
-            {items.map((item, index) => (
-              <ArticleCard item={item} variant="case-study" key={`${item.company}-${index}`} />
-            ))}
+            {items.map((item, index) => item.kind === 'video'
+              ? <VideoCard item={item} key={`${item.title}-${index}`} />
+              : <ArticleCard item={item} variant="case-study" key={`${item.company}-${index}`} />)}
           </div>
           <CarouselNavigation
             label="case studies"

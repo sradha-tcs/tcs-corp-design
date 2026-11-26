@@ -10,25 +10,29 @@ import Footer from '../components/Footer/Footer.jsx';
 import FloatingPromptBar from '../components/FloatingPromptBar/FloatingPromptBar.jsx';
 import { canvasHref } from '../lib/canvasNavigation.js';
 import useScrollReveal from '../lib/useScrollReveal.js';
+import { TextArrowListItem } from '../components/ListShowcase/ListItems.jsx';
 import content from '../data/whatWeDo.json';
 import featureCards from '../data/featureCards.json';
 import homepage from '../data/homepage.json';
 import './WhatWeDoPage.css';
 
-const impactStories = [{ ...featureCards.items[1], image: content.impact.leadImage }, featureCards.items[0], featureCards.items[2]];
+const impactStories = [featureCards.items[1], featureCards.items[0], featureCards.items[2]];
 
 function AutonomyLevel({ level, index }) {
   const revealRef = useScrollReveal();
 
   return (
     <li ref={revealRef} data-scroll-reveal>
-      <div>
-        <h3><span>{String(index + 1).padStart(2, '0')}</span> {level.title}</h3>
-        <p>{level.description}</p>
-      </div>
-      <Button variant="tertiary" href={canvasHref(`Tell me about TCS ${level.title} in the Human + AI service autonomy model`)} ariaLabel={`Explore ${level.title}`} endIcon={<ArrowRightCircle size={24} aria-hidden="true" />}>
-        <span className="sr-only">Explore {level.title}</span>
-      </Button>
+      <TextArrowListItem
+        interactive={false}
+        className="what-we-do__level-row"
+        endContent={<Button variant="tertiary" href={canvasHref(`Tell me about TCS ${level.title} in the Human + AI service autonomy model`)} ariaLabel={`Explore ${level.title}`} endIcon={<ArrowRightCircle size={24} aria-hidden="true" />}><span className="sr-only">Explore {level.title}</span></Button>}
+      >
+        <>
+          <h3><span>{String(index + 1).padStart(2, '0')}</span> {level.title}</h3>
+          <p>{level.description}</p>
+        </>
+      </TextArrowListItem>
     </li>
   );
 }

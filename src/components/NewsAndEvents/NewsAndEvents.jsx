@@ -1,5 +1,5 @@
-import { ArrowRightCircle } from 'lucide-react';
 import Button from '../Button/Button.jsx';
+import { ArticleListItem } from '../ListShowcase/ListItems.jsx';
 import homepage from '../../data/homepage.json';
 import { NEWS_RELEASE_ITEMS, contentDate } from '../../data/feeds.js';
 
@@ -20,15 +20,7 @@ export default function NewsAndEvents({
           {actionLabel && <Button href={actionHref} variant="tertiary">{actionLabel}</Button>}
         </div>
         <div className="news-list">
-          {items.map(item => (
-            <a className="news-item" href={item.href} key={item.id ?? item.href}>
-              <div className="news-item__copy">
-                <p className="eyebrow">{item.category}<span className="news-item__label">{item.label ?? (item.recencyDate ? contentDate(item) : item.date)}</span></p>
-                <h3>{item.title}</h3>
-              </div>
-              <ArrowRightCircle className="news-item__arrow" size={48} strokeWidth={1.2} aria-hidden="true" />
-            </a>
-          ))}
+          {items.map(item => <ArticleListItem key={item.id ?? item.href} href={item.href} title={item.title} tags={[item.category]} date={item.label ?? (item.recencyDate ? contentDate(item) : item.date)} headingLevel="h3" />)}
         </div>
       </div>
     </section>
