@@ -85,7 +85,7 @@ export function CardCatalog() {
         </figure>
         <figure className="card-catalog__specimen card-catalog__feature" id="feature-card-image">
           <figcaption>Feature card: image and body copy</figcaption>
-          <FeatureCard item={{ ...MIXED_GRID_ITEMS[0], image: '/assets/feature-card-itvx.png', description: featureCards.items[1].description }} variant="image" />
+          <FeatureCard item={{ ...MIXED_GRID_ITEMS[0], image: '/assets/feature-card-itvx.png', description: featureCards.items[0].description }} variant="image" />
         </figure>
       </div>
     </section>

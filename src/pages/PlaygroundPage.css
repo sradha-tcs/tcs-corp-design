@@ -1,0 +1,87 @@
+/* TEMP: glow comparison. Delete with the .glow-lab section in PlaygroundPage.jsx. */
+.glow-lab { width: calc(100% - var(--page-gutter) * 2); margin: 0 auto; padding: 160px 0 360px; }
+.glow-lab > h2 { margin: 0 0 64px; font-size: var(--type-heading-3); line-height: var(--type-heading-3-leading); font-weight: var(--type-weight-medium); }
+.glow-lab__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 640px), 1fr)); gap: 120px 96px; }
+.glow-lab__item { --floating-prompt-max-width: 530px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 120px 0; }
+.glow-lab__item h3 { margin: 0 0 4px; font-size: var(--type-body); font-weight: var(--type-weight-medium); }
+.glow-lab__item p { margin: 0 0 28px; color: var(--color-text-secondary); font-size: var(--type-body-small); }
+.glow-lab__pill { position: relative; margin-top: 120px; }
+.glow-lab .glow-lab__pill > .glow-outline { display: block; }
+
+.components-directory__prompt-example {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.components-directory__prompt-state {
+  position: relative;
+  padding: 32px 0;
+  border-radius: 8px;
+  background: var(--color-surface-secondary);
+}
+
+.components-directory__prompt-state-label {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--color-text);
+  font-size: var(--type-body-small);
+  font-weight: var(--type-weight-medium);
+  letter-spacing: var(--type-body-small-tracking);
+}
+
+.components-directory__prompt-state-description {
+  margin-bottom: 24px;
+  margin-top: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--type-body);
+}
+
+.components-directory__prompt-form {
+  position: relative;
+  width: 530px;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  padding: 12px 20px;
+  border-radius: 58px;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px var(--color-shadow);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--type-font-family);
+}
+
+.components-directory__prompt-form-text {
+  flex: 1;
+  color: var(--color-text-secondary);
+  font-size: var(--type-body);
+  margin: 0;
+}
+
+.components-directory__prompt-input {
+  position: relative;
+  width: 530px;
+  max-width: calc(100vw - 32px);
+  margin: 0 auto;
+  display: block;
+  padding: 12px 20px;
+  border-radius: 58px;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px var(--color-shadow);
+  font-size: 1rem;
+  color: var(--color-text);
+  font-family: var(--type-font-family);
+  font-weight: var(--type-body-weight);
+}
+
+.components-directory__prompt-input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.components-directory__prompt-input:focus {
+  outline: none;
+  border-color: var(--color-focus);
+}

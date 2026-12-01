@@ -10,4 +10,5 @@
 
 @media (max-width: 640px) {
 	.hero-header__brand-bar, .canvas-brand { padding-right: calc(var(--page-gutter) + 56px); }
+	.site-utilities__button { width: 36px; height: 36px; flex-basis: 36px; }
 }

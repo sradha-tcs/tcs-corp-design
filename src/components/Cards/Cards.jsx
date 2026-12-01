@@ -103,7 +103,7 @@ export function VideoCard({ item, className = '' }) {
 export function FeatureCard({ item, variant = 'default', className = '', saved = false, onSave, isHidden = false }) {
   const revealRef = useScrollReveal();
   return (
-    <article ref={revealRef} data-scroll-reveal aria-hidden={isHidden} className={`featured-insight feature-card feature-card--${variant} ${className}`}>
+    <article ref={revealRef} data-scroll-reveal aria-hidden={isHidden} className={`featured-insight feature-card feature-card--${variant}${item.noScrim ? ' feature-card--no-scrim' : ''} ${className}`}>
       <img className="featured-insight__image" src={item.image} alt={item.imageAlt ?? ''} loading="lazy" />
       {variant === 'default' && <div className="featured-insight__overlay" />}
       <div className="featured-insight__body">
@@ -123,6 +123,18 @@ export function FeatureCard({ item, variant = 'default', className = '', saved =
       <SaveCardButton title={item.title} saved={saved} onSave={onSave} />
     </article>
   );
+}
+
+function ThemeCardVideo({ src, poster }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) video.pause();
+  }, []);
+
+  return <video ref={videoRef} className="theme-card__image" src={src} poster={poster} autoPlay loop muted playsInline preload="auto" aria-hidden="true" tabIndex={-1} />;
 }
 
 export function PromoCard({ item, variant = 'theme', className = '', saved = false, onSave, actionVariant = 'tertiary' }) {
@@ -161,7 +173,9 @@ export function PromoCard({ item, variant = 'theme', className = '', saved = fal
 
   return (
     <article ref={revealRef} data-scroll-reveal className={`theme-card theme-card--${item.variant ?? 'brand'} promo-card promo-card--${variant} ${className}`} style={style}>
-      {item.image && !half && <img className="theme-card__image" src={item.image} alt="" aria-hidden="true" />}
+      {item.video && !half
+        ? <ThemeCardVideo src={item.video} poster={item.image} />
+        : item.image && !half && <img className="theme-card__image" src={item.image} alt="" aria-hidden="true" />}
       <div className="theme-card__content">
         <div className="theme-card__copy">
           <div className="theme-card__heading">

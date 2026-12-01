@@ -7,10 +7,10 @@
       "image": "/assets/feature-card-bekaert.png"
     },
     {
-      "metadata": ["ITVX", "Media & entertainment"],
-      "title": "Transforming how audiences discover and experience content",
-      "description": "As enterprises move beyond simple copilots to fully autonomous agentic clusters, the traditional corporate hierarchy is shifting. We explore the structural realities of orchestrating human-AI machine collaborations at scale.",
-      "image": "/assets/feature-card-itvx.png"
+      "metadata": ["Huntington Bank", "Banking"],
+      "title": "A 150-year-old bank, reimagined for what’s next.",
+      "image": "/assets/feature-card-huntington.png",
+      "noScrim": true
     },
     {
       "metadata": ["Tata Motors", "Automotive"],

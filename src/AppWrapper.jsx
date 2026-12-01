@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import ComponentsPage from './pages/ComponentsPage.jsx';
+import PlaygroundPage from './pages/PlaygroundPage.jsx';
+import StyleGuidePage from './pages/StyleGuidePage.jsx';
 import CanvasPage from './pages/CanvasPage.jsx';
 import InsightsPage from './pages/InsightsPage.jsx';
 import WhoWeArePage from './pages/WhoWeArePage.jsx';
@@ -20,6 +22,8 @@ function getPageComponent(path) {
   
   if (normalizedPath === '/canvas') return CanvasPage;
   if (normalizedPath === '/components') return ComponentsPage;
+  if (normalizedPath === '/playground') return PlaygroundPage;
+  if (normalizedPath === '/style-guide') return StyleGuidePage;
   if (normalizedPath === '/insights') return InsightsPage;
   if (normalizedPath === '/who-we-are') return WhoWeArePage;
   if (normalizedPath === '/what-we-do') return WhatWeDoPage;

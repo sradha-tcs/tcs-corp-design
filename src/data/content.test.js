@@ -37,12 +37,12 @@ describe('mixed grid filters', () => {
 describe('image feature card content', () => {
   const { items } = JSON.parse(readFileSync(new URL('./featureCards.json', import.meta.url), 'utf8'));
 
-  it('provides three distinct stories with metadata and body copy', () => {
+  it('provides three distinct stories with metadata; body copy is optional', () => {
     assert.equal(items.length, 3);
     assert.equal(new Set(items.map(item => item.title)).size, items.length);
     for (const item of items) {
       assert.ok(item.title.trim());
-      assert.ok(item.description.trim());
+      if (item.description !== undefined) assert.ok(item.description.trim());
       assert.equal(item.metadata.length, 2);
       assert.ok(item.metadata.every(value => typeof value === 'string' && value.trim()));
     }

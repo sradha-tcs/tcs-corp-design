@@ -2,9 +2,10 @@ import { ThemeCard } from '../components/Cards/Cards.jsx';
 import FourColumnSlider from '../components/FourColumnSlider/FourColumnSlider.jsx';
 import GlowOutline, { WIDE_HALO } from '../components/GlowOutline/GlowOutline.jsx';
 import ringImage from '../../Screenshot 2026-11-20 at 15.16.10.png';
+import orbVideo from '../../orb-thinking-1080x1080-60fps 1.mp4';
 import './ThemeHoverLab.css';
 
-// TEMP: hover ideas for the three theme cards. Delete this file, its CSS and the import in ComponentsPage.jsx once a direction is chosen.
+// TEMP: hover ideas for the three theme cards. Delete this file, its CSS and the import in PlaygroundPage.jsx once a direction is chosen.
 const COPY = {
   eyebrow: 'AI adoption',
   title: 'Reimagine banking with the power of agentic AI',
@@ -18,9 +19,32 @@ const IMAGE = { ...COPY, image: '/assets/theme-agentic-banking.png' };
 
 const RAIL = [
   { key: 'frost', hover: 'image-frost', variant: 'image', item: IMAGE },
-  { key: 'wash', hover: 'block-wash', variant: 'block', item: BLOCK },
-  { key: 'glow', hover: 'half-glow', variant: 'half', item: IMAGE },
-  { key: 'frost-ring', hover: 'image-frost', variant: 'image', item: { ...IMAGE, image: ringImage } },
+  {
+    key: 'wash', hover: 'block-wash', variant: 'block', item: {
+      ...BLOCK,
+      eyebrow: 'Cloud transformation',
+      title: 'Build a foundation for what comes next',
+      description: 'Connect cloud, data and applications to help your business adapt and grow.',
+    },
+  },
+  {
+    key: 'glow', hover: 'half-glow', variant: 'half', item: {
+      ...IMAGE,
+      eyebrow: 'Customer experience',
+      title: 'Make every customer connection count',
+      description: 'Turn insight into more personal experiences at every step of the journey.',
+    },
+  },
+  {
+    key: 'frost-ring', hover: 'image-frost', variant: 'image', item: {
+      ...IMAGE,
+      image: ringImage,
+      video: orbVideo,
+      eyebrow: 'Cyber resilience',
+      title: 'Move forward with confidence in a connected world',
+      description: 'Protect what matters and build the resilience to embrace new opportunities.',
+    },
+  },
 ];
 
 const GROUPS = [

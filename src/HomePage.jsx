@@ -12,6 +12,7 @@ import { FeatureCard } from './components/Cards/Cards.jsx';
 import content from './data/homepage.json';
 import { PERSPECTIVE_ITEMS } from './data/feeds.js';
 import headerVideo from '../jaguar_s11_reveal_16x9.mp4';
+import useCareersParallax from './lib/useCareersParallax.js';
 
 const caseStudyItems = [...content.caseStudies.items, ...content.caseStudies.items];
 const heroVideo = content.hero.backgroundVideo === '/jaguar_s11_reveal_16x9.mp4' ? headerVideo : content.hero.backgroundVideo;
@@ -43,11 +44,20 @@ function Insights() {
 }
 
 function Careers() {
+  const sectionRef = useCareersParallax();
+
   return (
-    <section className="careers-section" id={content.careers.id}>
+    <section className="careers-section" id={content.careers.id} ref={sectionRef}>
       <div className="career-collage" aria-hidden="true">
-        {content.careers.photos.map(({ src, position }) => (
-          <img className={`career-photo career-photo--${position}`} src={src} alt="" key={position} loading="lazy" />
+        {content.careers.photos.map(({ src, position, depth }, index) => (
+          <img
+            className={`career-photo career-photo--${position}`}
+            style={{ '--depth': depth, '--float-duration': `${(9 + (index * 1.7) % 5).toFixed(1)}s`, '--float-delay': `-${((index * 2.3) % 7).toFixed(1)}s` }}
+            src={src}
+            alt=""
+            key={position}
+            loading="lazy"
+          />
         ))}
       </div>
       <div className="career-content">

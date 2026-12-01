@@ -1,0 +1,25 @@
+.three-column-article-list { background: var(--color-surface); }
+
+.three-column-article-list__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--collection-section-item-gap);
+}
+
+.three-column-article-list .list-showcase__article-card-copy { max-width: none; }
+
+/* The shared card style only targets h4; this section uses h3 under the h2. */
+.three-column-article-list .list-showcase__article-card h3 {
+  margin: 0;
+  flex: 1;
+  font-size: var(--type-heading-3);
+  line-height: var(--type-heading-3-leading);
+  font-weight: var(--type-weight-medium);
+  letter-spacing: var(--type-heading-3-tracking);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  .three-column-article-list__grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .three-column-article-list .list-showcase__article-card { min-height: 200px; }
+}

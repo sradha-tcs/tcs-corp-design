@@ -207,40 +207,49 @@
     ],
     "photos": [
       {
-        "src": "/assets/career-01.png",
-        "position": "one"
+        "src": "/assets/who-we-are/people-04.png",
+        "position": "one",
+        "depth": 0.75
       },
       {
         "src": "/assets/career-02.png",
-        "position": "two"
+        "position": "two",
+        "depth": 0.2
       },
       {
         "src": "/assets/career-03.png",
-        "position": "three"
+        "position": "three",
+        "depth": 0.9
       },
       {
         "src": "/assets/career-04.png",
-        "position": "four"
+        "position": "four",
+        "depth": 0.5
       },
       {
         "src": "/assets/career-05.png",
-        "position": "five"
+        "position": "five",
+        "depth": 0.1
       },
       {
         "src": "/assets/career-02.png",
-        "position": "six"
+        "position": "six",
+        "depth": 0.35
       },
       {
         "src": "/assets/career-03.png",
-        "position": "seven"
+        "position": "seven",
+        "depth": 0.6
       },
       {
         "src": "/assets/career-08.png",
-        "position": "eight"
+        "position": "eight",
+        "depth": 0.15
       },
       {
         "src": "/assets/career-09.png",
-        "position": "nine"
+        "position": "nine",
+        "depth": 0.85
       }
     ]
   },

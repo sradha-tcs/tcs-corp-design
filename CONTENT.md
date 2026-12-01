@@ -11,7 +11,7 @@ The homepage's editorial layout, hero, featured story, section headings and navi
 | `insights` | Section heading, featured card and author; the article rail uses the perspectives feed |
 | `caseStudies` | Slider heading, action label/link and source cards |
 | `news` | Heading and action link; the news-release feed supplies the rows, with the original `items` count preserving the visible layout |
-| `careers` | Heading, overline, body, buttons and collage images |
+| `careers` | Heading, overline, body, buttons and collage images (`depth` 0 far to 1 near sets size, fade, blur and scroll speed) |
 | `footer` | Heading, quick-link groups, canvas prompts, copyright and privacy link |
 | `navigation` | Floating prompt suggestions and navigation pills |
 

@@ -71,6 +71,7 @@ describe('homepage JSON content', () => {
       }
     }
     for (const photo of content.careers.photos) assert.ok(['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'].includes(photo.position));
+    for (const photo of content.careers.photos) assert.ok(typeof photo.depth === 'number' && photo.depth >= 0 && photo.depth <= 1, `${photo.position} needs a depth from 0 to 1`);
     for (const row of content.footer.quickLinks) {
       assert.ok(Array.isArray(row) && row.length);
       for (const link of row) { text(link.label, 'footer link label'); text(link.href ?? link.prompt, 'footer link destination or prompt'); }
