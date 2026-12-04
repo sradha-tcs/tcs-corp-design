@@ -2,14 +2,48 @@
   "schemaVersion": 1,
   "type": "news-release",
   "source": "https://www.tcs.com/who-we-are/newsroom",
-  "refreshedAt": "2026-11-12T15:50:15.575Z",
+  "refreshedAt": "2026-12-04T14:58:05.390Z",
   "discovery": {
     "sitemap": "https://www.tcs.com/sitemap.xml",
-    "candidates": 2320,
-    "inspected": 72,
+    "candidates": 2322,
+    "inspected": 64,
     "stoppedAtBoundary": true
   },
   "items": [
+    {
+      "id": "news-release-who-we-are-newsroom-press-release-tcs-sap-future-ready-skies-study-51-aerospace-defense-companies-see-manufacturing-leading-source-ai-value",
+      "type": "news-release",
+      "category": "News release",
+      "title": "TCS–SAP Future-Ready Skies Study: 51% of aerospace and defense companies see manufacturing as a leading source of AI value",
+      "description": "The study spanning senior aerospace and defense leaders across 13 markets finds that only 20% could redirect critical supply-chain activities in under 30 days after a major disruption.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/08a3944d3f3465eb10e6ed42.webp",
+      "imageAlt": "",
+      "authors": [],
+      "href": "https://www.tcs.com/who-we-are/newsroom/press-release/tcs-sap-future-ready-skies-study-51-aerospace-defense-companies-see-manufacturing-leading-source-ai-value",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "modifiedAt": "2026-12-04T00:00:00.000Z",
+      "recencyDate": "2026-12-03T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/industries/Manufacturing/tcs-future-ready-skies-study-2026-card.jpg"
+    },
+    {
+      "id": "news-release-who-we-are-newsroom-press-release-hfs-research-ranks-tcs-leader-agentic-application-management-services",
+      "type": "news-release",
+      "category": "News release",
+      "title": "HFS Research ranks TCS as a leader in agentic application management services",
+      "description": "Tata Consultancy Services has been recognised for its AI-First delivery, Proprietary IP, Investment Velocity, Outcome-Aligned Commercials, Observability, and Production Scalability.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/82184823a13e566e9eee375b.webp",
+      "imageAlt": "",
+      "authors": [],
+      "href": "https://www.tcs.com/who-we-are/newsroom/press-release/hfs-research-ranks-tcs-leader-agentic-application-management-services",
+      "publishedAt": "2026-11-16T00:00:00.000Z",
+      "modifiedAt": "2026-11-18T00:00:00.000Z",
+      "recencyDate": "2026-11-16T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/building-trust-manufacturing-ai-from-risk-to-reward-card.jpg"
+    },
     {
       "id": "news-release-who-we-are-newsroom-press-release-tcs-becomes-official-ai-technology-partner-rio-marathon",
       "type": "news-release",
@@ -145,40 +179,6 @@
       "recencyDate": "2026-09-30T00:00:00.000Z",
       "recencySource": "published",
       "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/who-we-are/news/press-releases/best-buy-card.jpg"
-    },
-    {
-      "id": "news-release-who-we-are-newsroom-press-release-tcs-renews-title-partnership-jaguar-tcs-racing-expands-role-as-official-ai-partner-formula-e-gen4-era",
-      "type": "news-release",
-      "category": "News release",
-      "title": "TCS renews title partnership with Jaguar TCS Racing and expands role as official AI partner ahead of Formula E’s GEN4 era",
-      "description": "The renewed collaboration blends cutting-edge digital innovation with world-class engineering, strengthening trust and driving performance on and off track",
-      "descriptionSource": "metadata",
-      "image": "/assets/feeds/d3f4f067facb9762c33ce266.webp",
-      "imageAlt": "",
-      "authors": [],
-      "href": "https://www.tcs.com/who-we-are/newsroom/press-release/tcs-renews-title-partnership-jaguar-tcs-racing-expands-role-as-official-ai-partner-formula-e-gen4-era",
-      "publishedAt": "2026-09-22T00:00:00.000Z",
-      "modifiedAt": "2026-09-23T00:00:00.000Z",
-      "recencyDate": "2026-09-22T00:00:00.000Z",
-      "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/who-we-are/news/press-releases/jtr-partnership-renewal-pr-image-banner-new.jpg"
-    },
-    {
-      "id": "news-release-who-we-are-newsroom-press-release-dgcx-partners-with-tcs-advance-upgrade-derivatives-market-infrastructure",
-      "type": "news-release",
-      "category": "News release",
-      "title": "DGCX partners with TCS to advance and upgrade derivatives market infrastructure",
-      "description": "This partnership will enable the Dubai Gold & Commodities Exchange (DGCX) to build a scalable foundation to accelerate growth, drive product innovation, and expand into newer asset classes",
-      "descriptionSource": "metadata",
-      "image": "/assets/feeds/f57c8c3263d30be7d14accd8.webp",
-      "imageAlt": "",
-      "authors": [],
-      "href": "https://www.tcs.com/who-we-are/newsroom/press-release/dgcx-partners-with-tcs-advance-upgrade-derivatives-market-infrastructure",
-      "publishedAt": "2026-09-14T00:00:00.000Z",
-      "modifiedAt": "2026-09-15T00:00:00.000Z",
-      "recencyDate": "2026-09-14T00:00:00.000Z",
-      "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/industries/cmi/abu-dubai-card.jpg"
     }
   ]
 }
