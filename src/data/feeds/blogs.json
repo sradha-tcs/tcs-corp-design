@@ -2,204 +2,205 @@
   "schemaVersion": 1,
   "type": "blog",
   "source": "https://www.tcs.com/tcs-insights",
-  "refreshedAt": "2026-11-12T15:50:15.575Z",
+  "refreshedAt": "2026-12-11T23:39:36.451Z",
   "discovery": {
     "sitemap": "https://www.tcs.com/sitemap.xml",
-    "candidates": 693,
-    "inspected": 21,
+    "candidates": 708,
+    "inspected": 25,
     "stoppedAtBoundary": true
   },
   "items": [
     {
-      "id": "blog-insights-blogs-building-future-insurance-reliable-ai",
+      "id": "blog-insights-blogs-why-strategy-needs-something-tangible-make-better-decisions-ai",
       "type": "blog",
       "category": "Blog",
-      "title": "Building the future of insurance with reliable AI",
-      "description": "Building a reliable AI governance foundation on risk management and transparency is key to drive innovation while maintaining trust, compliance, and value.",
+      "title": "Why strategy needs something you can click",
+      "description": "Discover how faster prototyping sharpens enterprise strategy, helping teams test clickable concepts with an AI assistant to make better decisions.",
       "descriptionSource": "metadata",
-      "image": "/assets/feeds/82184823a13e566e9eee375b.webp",
+      "image": "/assets/feeds/87ece0246f1cd7a6e7f2e9a6.webp",
       "imageAlt": "",
       "authors": [
-        "Subhasis Dutta"
+        "Kerri Drozd",
+        "Ankush Manchanda"
       ],
-      "href": "https://www.tcs.com/insights/blogs/building-future-insurance-reliable-ai",
-      "publishedAt": "2026-11-04T00:00:00.000Z",
-      "modifiedAt": "2026-11-05T00:00:00.000Z",
-      "recencyDate": "2026-11-04T00:00:00.000Z",
+      "href": "https://www.tcs.com/insights/blogs/why-strategy-needs-something-tangible-make-better-decisions-ai",
+      "publishedAt": "2026-12-09T00:00:00.000Z",
+      "modifiedAt": "2026-12-10T00:00:00.000Z",
+      "recencyDate": "2026-12-09T00:00:00.000Z",
       "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/building-trust-manufacturing-ai-from-risk-to-reward-card.jpg"
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/global-studies/blogs/ai-retail-smarter-strategy-and-automation-card.jpg"
     },
     {
-      "id": "blog-insights-blogs-agentic-ai-transforming-future-retail-stores",
+      "id": "blog-insights-blogs-securing-rag-business-process-services-access-control",
       "type": "blog",
       "category": "Blog",
-      "title": "When the store starts deciding for itself",
-      "description": "From forecasting demand to keeping supply chains moving, agentic AI is going beyond mere predictions and is making decisions within human-defined boundaries.",
+      "title": "Securing RAG in business process services with access control",
+      "description": "This blog explains why mandatory, server-side access filtering before retrieval is essential to build enterprise RAG systems that are secure, useful, and trusted.",
       "descriptionSource": "metadata",
-      "image": "/assets/feeds/b5d6fe1ea6efc5e3b34e437b.webp",
+      "image": "/assets/feeds/377fdc803bbd760178adc1b5.webp",
       "imageAlt": "",
       "authors": [
-        "Deetipriya Dasgupta"
+        "Saumabha Barua",
+        "Omprakash Jena"
       ],
-      "href": "https://www.tcs.com/insights/blogs/agentic-ai-transforming-future-retail-stores",
-      "publishedAt": "2026-11-03T00:00:00.000Z",
-      "modifiedAt": "2026-11-04T00:00:00.000Z",
-      "recencyDate": "2026-11-03T00:00:00.000Z",
+      "href": "https://www.tcs.com/insights/blogs/securing-rag-business-process-services-access-control",
+      "publishedAt": "2026-12-07T00:00:00.000Z",
+      "modifiedAt": "2026-12-08T00:00:00.000Z",
+      "recencyDate": "2026-12-07T00:00:00.000Z",
       "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/ai-retail-card.jpg"
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/industries/Hi-Tech/whitepaper/autonomous-agents.jpeg"
     },
     {
-      "id": "blog-insights-blogs-continuous-monitoring-insurance-risk-prevention",
+      "id": "blog-insights-blogs-beyond-innovation-day-the-new-era-corporate-innovation",
       "type": "blog",
       "category": "Blog",
-      "title": "Continuous insurance powered by prediction and prevention",
-      "description": "With digital transformation and human+AI collaboration, insurance services are evolving from paying claims after losses occur to proactive risk prevention.",
-      "descriptionSource": "metadata",
-      "image": "/assets/feeds/819630019ee442e0b8253680.webp",
-      "imageAlt": "",
-      "authors": [
-        "Akhilesh Agarwal"
-      ],
-      "href": "https://www.tcs.com/insights/blogs/continuous-monitoring-insurance-risk-prevention",
-      "publishedAt": "2026-11-03T00:00:00.000Z",
-      "modifiedAt": "2026-11-04T00:00:00.000Z",
-      "recencyDate": "2026-11-03T00:00:00.000Z",
-      "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/industries/capital-market/capital-market-card.jpg"
-    },
-    {
-      "id": "blog-insights-blogs-scaling-ai-adoption-how-accelerate-innovation-drive-value",
-      "type": "blog",
-      "category": "Blog",
-      "title": "Bridging the divide between AI ambition and impact",
-      "description": "Scale AI adoption to close the transformation gap and deliver measurable business value through the next-gen innovation at the Peter Drucker Forum. Explore how.",
+      "title": "Innovation has changed its form factor",
+      "description": "Explore how corporate innovation labs are reshaping the future of innovation by aligning with changing consumer behavior and B2B buying form factors.",
       "descriptionSource": "metadata",
       "image": "/assets/feeds/315cdc3fe26155b3caf4b36c.webp",
       "imageAlt": "",
       "authors": [
-        "Sapthagiri Chapalapalli"
+        "Pallab Datta"
       ],
-      "href": "https://www.tcs.com/insights/blogs/scaling-ai-adoption-how-accelerate-innovation-drive-value",
-      "publishedAt": "2026-11-03T00:00:00.000Z",
-      "modifiedAt": "2026-11-04T00:00:00.000Z",
-      "recencyDate": "2026-11-03T00:00:00.000Z",
+      "href": "https://www.tcs.com/insights/blogs/beyond-innovation-day-the-new-era-corporate-innovation",
+      "publishedAt": "2026-12-06T00:00:00.000Z",
+      "modifiedAt": "2026-12-07T00:00:00.000Z",
+      "recencyDate": "2026-12-06T00:00:00.000Z",
       "recencySource": "published",
       "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/scaling-ai-adoption-how-accelerate-innovation-drive-value-card.jpg"
     },
     {
-      "id": "blog-insights-blogs-scaling-trusted-ai-healthcare-from-ai-pilots-to-everyday-use",
+      "id": "blog-insights-blogs-reimagining-mortgage-lending-continuous-borrowers",
       "type": "blog",
       "category": "Blog",
-      "title": "When an AI pilot meets the real world",
-      "description": "Scale AI in healthcare beyond AI pilots into trusted AI through continuous monitoring and discover strategies to achieve sustainable clinical adoption.",
+      "title": "Reimagining mortgage lending for continuous borrowers",
+      "description": "As borrower behavior transforms mortgage lending, lenders must shift to proactive, data-driven decisions for better borrower engagement and a competitive edge.",
       "descriptionSource": "metadata",
-      "image": "/assets/feeds/e786a672d91138a9d0abb592.webp",
+      "image": "/assets/feeds/377fdc803bbd760178adc1b5.webp",
       "imageAlt": "",
       "authors": [
-        "Leonardo Tantari"
+        "Mahavir Singh"
       ],
-      "href": "https://www.tcs.com/insights/blogs/scaling-trusted-ai-healthcare-from-ai-pilots-to-everyday-use",
-      "publishedAt": "2026-11-02T00:00:00.000Z",
-      "modifiedAt": "2026-11-10T00:00:00.000Z",
-      "recencyDate": "2026-11-02T00:00:00.000Z",
+      "href": "https://www.tcs.com/insights/blogs/reimagining-mortgage-lending-continuous-borrowers",
+      "publishedAt": "2026-12-06T00:00:00.000Z",
+      "modifiedAt": "2026-12-07T00:00:00.000Z",
+      "recencyDate": "2026-12-06T00:00:00.000Z",
       "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/ai-healthcare-card.jpeg"
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/industries/Hi-Tech/whitepaper/autonomous-agents.jpeg"
     },
     {
-      "id": "blog-insights-blogs-reimagining-capital-raising-decisions-through-analytics-insight",
+      "id": "blog-insights-blogs-in-vitro-diagnostics-how-to-tackle-ivd-device-development-challenges",
       "type": "blog",
       "category": "Blog",
-      "title": "Reimagining Capital Raising Decisions with Analytics and Insights",
-      "description": "AI and predictive analytics help financial services firms interpret market signals faster for better capital-raising decisions in an increasingly dynamic market.",
+      "title": "Tackling IVD device development challenges with AI",
+      "description": "Discover how medical device manufacturers use AI and ML to solve In Vitro Diagnostic challenges, advance point of care testing, and improve patient care.",
       "descriptionSource": "metadata",
-      "image": "/assets/feeds/00364d0a8399833109a43cff.webp",
+      "image": "/assets/feeds/0ee847191bb52d2fb654e2df.webp",
       "imageAlt": "",
       "authors": [
-        "Mangaleshwaran Vnpa"
+        "Vimal Kumar"
       ],
-      "href": "https://www.tcs.com/insights/blogs/reimagining-capital-raising-decisions-through-analytics-insight",
-      "publishedAt": "2026-10-29T00:00:00.000Z",
-      "modifiedAt": "2026-10-30T00:00:00.000Z",
-      "recencyDate": "2026-10-29T00:00:00.000Z",
+      "href": "https://www.tcs.com/insights/blogs/in-vitro-diagnostics-how-to-tackle-ivd-device-development-challenges",
+      "publishedAt": "2026-12-03T00:00:00.000Z",
+      "modifiedAt": "2026-12-07T00:00:00.000Z",
+      "recencyDate": "2026-12-03T00:00:00.000Z",
       "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/services/cloud/tcs-and-aws-cloud/tcs-data-modernization-service-aws-card.jpg"
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/in-vitro-diagnostics-how-to-tackle-ivd-device-development-challenges-card.jpg"
     },
     {
-      "id": "blog-insights-blogs-3-generative-ai-architectures-protect-pharma-know-how",
+      "id": "blog-insights-blogs-ai-scale-begins-data-readiness-introducing-four-gap-model",
       "type": "blog",
       "category": "Blog",
-      "title": "Three GenAI choices to protect your pharma know-how",
-      "description": "Choose the right generative AI architecture in pharma by comparing LLM with RAG, SPM, and hybrid with routing to protect critical data sovereignty. Explore how.",
+      "title": "AI at scale begins with data readiness",
+      "description": "Accelerate AI adoption with the Four Gap Model, a framework to manage unstructured data governance and resolve the visibility and controls gaps blocking AI.",
       "descriptionSource": "metadata",
-      "image": "/assets/feeds/dc2f847964f089df26268932.webp",
+      "image": "/assets/feeds/ba25e113c5a3655f774b1b05.webp",
       "imageAlt": "",
       "authors": [
-        "Udit Mathur"
+        "Vipul Mohile"
       ],
-      "href": "https://www.tcs.com/insights/blogs/3-generative-ai-architectures-protect-pharma-know-how",
-      "publishedAt": "2026-10-27T00:00:00.000Z",
-      "modifiedAt": "2026-11-05T00:00:00.000Z",
-      "recencyDate": "2026-10-27T00:00:00.000Z",
+      "href": "https://www.tcs.com/insights/blogs/ai-scale-begins-data-readiness-introducing-four-gap-model",
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "modifiedAt": "2026-12-03T00:00:00.000Z",
+      "recencyDate": "2026-12-01T00:00:00.000Z",
       "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/3-generative-ai-architectures-protect-pharma-know-how-card.jpeg"
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/services/cloud/white-paper/banner/ai-scale-begins-data-readiness-introducing-four-gap-model-card.jpg"
     },
     {
-      "id": "blog-insights-blogs-from-foundation-models-to-engineering-intelligence",
+      "id": "blog-insights-blogs-europe-digital-sovereignty-why-trusted-interdependence-matters",
       "type": "blog",
       "category": "Blog",
-      "title": "From foundation models to engineering intelligence",
-      "description": "Domain-native Engineering AI and models like NVIDIA Nemotron power workflow intelligence and human+AI collaboration for accelerated innovation and outcomes.",
+      "title": "Digital sovereignty: Why Europe needs trusted partnerships",
+      "description": "Sapthagiri Chapalapalli explores why Europe digital sovereignty demands trusted cloud and AI partnerships, choosing interdependence over tech isolation.",
       "descriptionSource": "metadata",
-      "image": "/assets/feeds/79f62b809e338ac9e04f26c2.webp",
+      "image": "/assets/feeds/decd112d60dc57efce7d8561.webp",
       "imageAlt": "",
       "authors": [
-        "Manoj C R",
-        "Rajat Soni"
+        "Sapthagiri Chapalapalli"
       ],
-      "href": "https://www.tcs.com/insights/blogs/from-foundation-models-to-engineering-intelligence",
-      "publishedAt": "2026-10-27T00:00:00.000Z",
-      "modifiedAt": "2026-10-28T00:00:00.000Z",
-      "recencyDate": "2026-10-27T00:00:00.000Z",
+      "href": "https://www.tcs.com/insights/blogs/europe-digital-sovereignty-why-trusted-interdependence-matters",
+      "publishedAt": "2026-12-01T00:00:00.000Z",
+      "modifiedAt": "2026-12-03T00:00:00.000Z",
+      "recencyDate": "2026-12-01T00:00:00.000Z",
       "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/services/iot-and-digital-engineering/blog/from-foundation-models-to-engineering-intelligence-card.jpg"
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/business-meeting-ai-card.jpg"
     },
     {
-      "id": "blog-insights-blogs-how-ai-decisions-unlock-lasting-business-value-enterprises",
+      "id": "blog-insights-blogs-agentic-ai-disruption-medtech-transforming-complaints-management",
       "type": "blog",
       "category": "Blog",
-      "title": "AI decisions that shape business value",
-      "description": "Explore how AI decisions and organisational transformation empower leaders to unlock long-term AI value realization and a better customer experience.",
+      "title": "How agentic AI transforms medical device complaints",
+      "description": "Explore the TCS views on how agentic AI agents transform complaints management into a quality intelligence engine with human oversight in the medtech industry.",
       "descriptionSource": "metadata",
-      "image": "/assets/feeds/0849b7d82c5934db40203495.webp",
+      "image": "/assets/feeds/41dec8dc299b340f18dab9ea.webp",
       "imageAlt": "",
       "authors": [
-        "Amanda Davis"
+        "Hari Nadadur Sreenivasan"
       ],
-      "href": "https://www.tcs.com/insights/blogs/how-ai-decisions-unlock-lasting-business-value-enterprises",
-      "publishedAt": "2026-10-27T00:00:00.000Z",
-      "modifiedAt": "2026-10-29T00:00:00.000Z",
-      "recencyDate": "2026-10-27T00:00:00.000Z",
+      "href": "https://www.tcs.com/insights/blogs/agentic-ai-disruption-medtech-transforming-complaints-management",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "modifiedAt": "2026-12-01T00:00:00.000Z",
+      "recencyDate": "2026-11-30T00:00:00.000Z",
       "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/ai-card-travel.jpeg"
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/agentic-ai-disruption-medtech-transforming-complaints-management-card.jpg"
     },
     {
-      "id": "blog-insights-blogs-multimodal-ai-reliable-evidence-based-engineering-assurance",
+      "id": "blog-insights-blogs-secure-banking-transparent-operations-next-era-banking",
       "type": "blog",
       "category": "Blog",
-      "title": "From telecom field evidence to engineering assurance",
-      "description": "TCS evaluated NVIDIA Nemotron 3.5 Super VL to automate telecom site audits, converting field evidence into reliable engineering assurance with human oversight",
+      "title": "Trust becomes the product when banking goes invisible",
+      "description": "As embedded finance, real-time payments, and digital identity move traditional banking to the background, trust and security are key to CX and competitive edge.",
       "descriptionSource": "metadata",
-      "image": "/assets/feeds/db8accaf34f10dacbe9fc286.webp",
+      "image": "/assets/feeds/0ddbce26058becace64247aa.webp",
       "imageAlt": "",
       "authors": [
-        "Ravi Devarasetti"
+        "Manraj K"
       ],
-      "href": "https://www.tcs.com/insights/blogs/multimodal-ai-reliable-evidence-based-engineering-assurance",
-      "publishedAt": "2026-10-27T00:00:00.000Z",
-      "modifiedAt": "2026-10-28T00:00:00.000Z",
-      "recencyDate": "2026-10-27T00:00:00.000Z",
+      "href": "https://www.tcs.com/insights/blogs/secure-banking-transparent-operations-next-era-banking",
+      "publishedAt": "2026-11-30T00:00:00.000Z",
+      "modifiedAt": "2026-12-01T00:00:00.000Z",
+      "recencyDate": "2026-11-30T00:00:00.000Z",
       "recencySource": "published",
-      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/what-we-do/services/cyber-security/Articles/multimodal-ai-reliable-evidence-based-engineering-assurance-card.jpg"
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/global-studies/blogs/designing-defense-humanizing-cybersecurity-with-icas-card.jpg"
+    },
+    {
+      "id": "blog-insights-blogs-signals-action-redefining-pharma-launch-excellence-with-ai",
+      "type": "blog",
+      "category": "Blog",
+      "title": "From signals to action: Rethinking pharma launch excellence",
+      "description": "Achieve pharma launch excellence using generative and agentic AI to drive proactive decision-making and continuous feedback, enhancing customer engagement.",
+      "descriptionSource": "metadata",
+      "image": "/assets/feeds/09fa79210fa9b602c2983a0a.webp",
+      "imageAlt": "",
+      "authors": [
+        "Parimal Nagtode"
+      ],
+      "href": "https://www.tcs.com/insights/blogs/signals-action-redefining-pharma-launch-excellence-with-ai",
+      "publishedAt": "2026-11-29T00:00:00.000Z",
+      "modifiedAt": "2026-11-30T00:00:00.000Z",
+      "recencyDate": "2026-11-29T00:00:00.000Z",
+      "recencySource": "published",
+      "sourceImage": "https://www.tcs.com/content/dam/global-tcs/en/images/insights/blogs/banner/signals-action-redefining-pharma-launch-excellence-with-ai-card.jpeg"
     }
   ]
 }
